@@ -27,9 +27,9 @@ const projects = [
     repo: "https://github.com/Steven256-debug/omnisync-momo-reconciliation"
   },
   {
-    name: "MediChain (AWS GenAI Hackathon)",
-    description: "🏆 Placed 3rd in the AWS GenAI Hackathon! Co-built an AI-powered patient health records platform in a team of 3, engineering the full AWS backend (Cognito, DynamoDB, Lambda, and Bedrock).",
-    tags: ["AWS Bedrock", "GenAI", "HealthTech"],
+    name: "MediChain",
+    description: "🏆 3rd Place Winner - AWS GenAI Hackathon. Co-built an AI-powered patient health records platform in a team of 3, handling a full AWS backend utilizing Cognito, DynamoDB, Lambda, and Bedrock.",
+    tags: ["AWS Bedrock", "GenAI", "HealthTech", "Award Winner"],
     repo: "#"
   },
   {
