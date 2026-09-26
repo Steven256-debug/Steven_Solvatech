@@ -134,6 +134,7 @@ export default function Home() {
             S. Asante-Poku
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+            <a href="#about" className="hover:text-gray-900 transition-colors">About</a>
             <a href="#competencies" className="hover:text-gray-900 transition-colors">Competencies</a>
             <a href="#experience" className="hover:text-gray-900 transition-colors">Experience</a>
             <a href="#work" className="hover:text-gray-900 transition-colors">Projects</a>
@@ -213,6 +214,38 @@ export default function Home() {
       {/* CONTENT SECTIONS OVER LIQUID BACKGROUND */}
       <div className="relative z-20 bg-white/30 backdrop-blur-[60px] border-t border-white/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] pt-24 pb-12 w-full">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 space-y-32">
+
+          {/* ABOUT ME */}
+          <section id="about">
+            <motion.div 
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={liquidSpring}
+              className={`${liquidGlass} p-10 md:p-16 flex flex-col md:flex-row gap-12 items-center`}
+            >
+              <div className="flex-1 space-y-6">
+                <h2 className="text-4xl font-bold tracking-tight text-gray-900">About Me</h2>
+                <div className="w-12 h-1 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
+                <p className="text-gray-700 text-lg leading-relaxed font-medium">
+                  I am a Machine Learning and Cybersecurity focused Information Technology graduate, certified by both AWS and Google. My expertise spans the AI and cloud stack, having designed, built, and deployed production-grade fintech and healthtech systems.
+                </p>
+                <p className="text-gray-700 text-lg leading-relaxed font-medium">
+                  By combining applied machine learning research, hands-on AWS service design, and cybersecurity fundamentals, I build intelligent systems that are as secure as they are scalable. Beyond code, I bring strong project management, negotiation, and public speaking skills to every team I join.
+                </p>
+              </div>
+              <div className="w-full md:w-1/3 shrink-0 flex flex-col gap-4">
+                <div className="bg-white/60 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.05)] text-center">
+                  <span className="block text-3xl font-bold text-emerald-600 mb-1">AWS & Google</span>
+                  <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">Certified</span>
+                </div>
+                <div className="bg-white/60 backdrop-blur-md border border-white/50 p-6 rounded-3xl shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.05)] text-center">
+                  <span className="block text-3xl font-bold text-emerald-600 mb-1">Production</span>
+                  <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">Scale Systems</span>
+                </div>
+              </div>
+            </motion.div>
+          </section>
 
           {/* COMPETENCIES */}
           <section id="competencies">
