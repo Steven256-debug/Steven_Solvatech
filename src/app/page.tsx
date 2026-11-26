@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, AnimatePresence, type Variants } from "framer-motion";
+import ContactModal from "@/components/ContactModal";
 import {
   Shield,
   Cloud,
@@ -398,6 +399,7 @@ export default function Home() {
   const [showAllProjects, setShowAllProjects] = useState(false);
   const [expandedInsight, setExpandedInsight] = useState<string | null>(null);
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
 
   // Dropdown contact form states
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -520,8 +522,11 @@ export default function Home() {
             </a>
             <a
               href="#contact"
-              onClick={() => setIsFormOpen(true)}
-              className="hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] transition-colors duration-200"
+              onClick={(e) => {
+                e.preventDefault();
+                setContactModalOpen(true);
+              }}
+              className="hover:text-[var(--color-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] transition-colors duration-200 cursor-pointer"
             >
               Contact
             </a>
@@ -539,7 +544,7 @@ export default function Home() {
             </a>
             <button
               type="button"
-              onClick={openContactForm}
+              onClick={() => setContactModalOpen(true)}
               className="btn-pill !min-h-[36px] !px-4 !text-xs hidden sm:inline-flex whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] cursor-pointer"
             >
               <span>Get in touch</span>
@@ -592,7 +597,7 @@ export default function Home() {
               </p>
 
               {/* Action Buttons: Generous Breathing Room & Distinct Visual Grouping */}
-              <div className="pt-4 sm:pt-6 mb-14 md:mb-16 flex flex-wrap items-center gap-4 sm:gap-5">
+              <div className="pt-4 sm:pt-6 mb-14 md:mb-16 flex flex-wrap items-center gap-3 sm:gap-4">
                 <a
                   href="#projects"
                   className="btn-pill whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)]"
@@ -600,6 +605,14 @@ export default function Home() {
                   <span>Explore featured systems</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setContactModalOpen(true)}
+                  className="btn-pill-line whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] flex items-center gap-2 cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+                  <span>Send direct message</span>
+                </button>
                 <button
                   type="button"
                   onClick={copyEmail}
@@ -682,6 +695,15 @@ export default function Home() {
                   <span>Accra, Ghana</span>
                   <span className="text-[var(--color-accent)] font-medium">AWS & Google Certified</span>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setContactModalOpen(true)}
+                  className="w-full py-2 px-3 rounded-lg bg-[var(--color-paper-3)] hover:bg-[var(--color-paper)] border border-[var(--color-rule-2)] hover:border-[var(--color-accent)] text-xs text-[var(--color-ink)] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Send className="w-3.5 h-3.5 text-[var(--color-accent)]" aria-hidden="true" />
+                  <span>Dispatch Direct Message</span>
+                </button>
               </div>
             </motion.div>
           </div>
@@ -1027,15 +1049,24 @@ export default function Home() {
               Open to full-stack engineering roles, machine learning research projects, and cloud consulting assignments.
             </p>
 
-            <div className="pt-3 sm:pt-6 mb-8 sm:mb-10 flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+            <div className="pt-3 sm:pt-6 mb-8 sm:mb-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              <button
+                type="button"
+                onClick={() => setContactModalOpen(true)}
+                className="btn-pill whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] flex items-center gap-2 cursor-pointer"
+              >
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>Open Contact Modal</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setIsFormOpen(!isFormOpen)}
                 aria-expanded={isFormOpen}
                 aria-controls="contact-dropdown-form"
-                className="btn-pill whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] cursor-pointer"
+                className="btn-pill-line whitespace-nowrap active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus)] cursor-pointer"
               >
-                <span>{isFormOpen ? "Close message form" : "Get in touch"}</span>
+                <span>{isFormOpen ? "Close in-page form" : "Inline message form"}</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform duration-300 ${
                     isFormOpen ? "rotate-180" : ""
@@ -1300,6 +1331,12 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* ─── INTERACTIVE IN-PAGE CONTACT MODAL ─── */}
+      <ContactModal
+        isOpen={contactModalOpen}
+        onClose={() => setContactModalOpen(false)}
+      />
     </div>
   );
 }
