@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Steven Asante-Poku Jnr · Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js 16 (App Router, Turbopack)**, **React 19**, **Tailwind CSS v4**, and **Framer Motion**.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (statically prerendered)
+npm run lint
+npm run typecheck
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node.js 20.9 or newer. Copy `.env.example` to `.env.local` to override the contact inbox.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  content/site.ts          All copy and data (projects, experience, credentials). Edit content here.
+  lib/
+    contact.ts             Contact form contract + validation shared by client and server
+    rate-limit.ts          In-memory fixed-window limiter for the API route
+    hooks.ts               useDialog (focus trap, scroll lock), useActiveSection, useZonedTime
+    utils.ts               cn(), copyText(), scrollToId()
+  components/
+    providers/UIProvider   Opens the contact modal / command palette from anywhere; copy-email state
+    layout/                Floating header with active-section indicator + scroll progress, footer
+    sections/              Hero, PointCloud (canvas), TechMarquee, Work, Capabilities, Experience, Credentials, Contact
+    ui/                    Reveal, SplitWords, CountUp, Spotlight, Magnetic, SectionHeading, brand icons
+    ContactModal.tsx       Accessible form with inline validation, honeypot, and timing trap
+    CommandPalette.tsx     Ctrl/Cmd + K navigation
+  app/
+    page.tsx               Server component composing sections + Person JSON-LD
+    api/contact/route.ts   Hardened contact endpoint
+    sitemap.ts, robots.ts, not-found.tsx
+```
 
-## Learn More
+## Security
 
-To learn more about Next.js, take a look at the following resources:
+- **Headers** (`next.config.ts`): Content Security Policy, HSTS, `X-Frame-Options: DENY` / `frame-ancestors 'none'`,
+  `nosniff`, strict referrer policy, COOP/CORP, and a restrictive Permissions-Policy. `X-Powered-By` is disabled.
+  The CSP is static (no nonces) so the page stays statically generated; fonts are self-hosted via `next/font`,
+  so no third-party origins are allowed.
+- **Contact API**: same-origin check, JSON content-type requirement, 8 KB body cap, per-IP rate limit
+  (5 per 10 min, `429` + `Retry-After`), honeypot and fill-time bot traps, control-character stripping,
+  shared length/format validation, upstream timeout, `no-store` caching, and honest error codes (`4xx/5xx`).
+  The rate limiter is per-instance; use a shared store (e.g. Redis) for a strict global limit.
+- **JSON-LD** is serialized with `<` escaped to prevent script-tag breakout.
+- **CI** runs `npm audit` (production deps), lint, type check, and build on Node 22.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Accessibility & motion
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Skip link, landmark structure, visible focus rings, focus-trapped dialogs that restore focus, ARIA tabs and
+listbox patterns, live regions for async feedback, and `prefers-reduced-motion` respected everywhere
+(canvas renders a single static frame; CSS and Framer animations collapse). Hero entrance is pure CSS,
+so it paints before hydration.

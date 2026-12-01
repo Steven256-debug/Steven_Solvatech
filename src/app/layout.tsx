@@ -1,59 +1,75 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geologica, JetBrains_Mono } from "next/font/google";
+import { site } from "@/content/site";
 import "./globals.css";
 
+// Self-hosted at build time: no runtime requests to Google, no layout shift.
+const geologica = Geologica({
+  subsets: ["latin"],
+  variable: "--font-geologica",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  weight: ["400", "500"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#0b0f13",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://stevenasante-poku.dev"),
-  title: "Steven Asante-Poku Jnr | Full-Stack Developer, ML & Cybersecurity Engineer",
-  description:
-    "Portfolio of Steven Asante-Poku Jnr — Full-Stack Developer, Machine Learning, Cloud Architecture, and Cybersecurity professional. AWS & Google certified.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: `${site.name} Portfolio`,
   keywords: [
     "Full-Stack Developer",
-    "Machine Learning",
+    "Machine Learning Engineer",
     "Cybersecurity",
     "Agentic RAG",
     "AWS",
-    "Cloud Computing",
-    "Portfolio",
-    "Steven Asante-Poku Jnr",
-    "Data Science",
+    "Cloud Architecture",
+    "FinTech",
+    "Ghana",
+    "Accra",
+    site.name,
   ],
-  authors: [{ name: "Steven Asante-Poku Jnr" }],
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  formatDetection: { email: false, telephone: false, address: false },
   openGraph: {
-    title: "Steven Asante-Poku Jnr | Full-Stack Developer, ML & Cybersecurity Engineer",
-    description:
-      "Full-Stack Developer, Cloud & AI Solutions Engineer blending applied machine learning, hands-on AWS service design, and cybersecurity fundamentals.",
-    url: "https://stevenasante-poku.dev",
-    siteName: "Steven Asante-Poku Jnr Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Steven Asante-Poku Jnr — Full-Stack Developer, ML & Cybersecurity Engineer",
-      },
-    ],
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: `${site.name} Portfolio`,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${site.name}, Full-Stack, ML & Cybersecurity Engineer` }],
     locale: "en_US",
-    type: "website",
+    type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Steven Asante-Poku Jnr | Full-Stack Developer, ML & Cybersecurity Engineer",
-    description:
-      "Full-Stack Developer, Cloud & AI Solutions Engineer blending applied machine learning, hands-on AWS service design, and cybersecurity fundamentals.",
+    title: site.title,
+    description: site.description,
     images: ["/og-image.png"],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" style={{ colorScheme: "dark" }}>
-      <body className="antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`${geologica.variable} ${jetbrains.variable} dark`} data-scroll-behavior="smooth">
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
