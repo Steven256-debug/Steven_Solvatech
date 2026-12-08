@@ -37,6 +37,25 @@ src/
     sitemap.ts, robots.ts, not-found.tsx
 ```
 
+## Project screenshots
+
+Cards show a screenshot of the running app when a project has an `image`, and a generated cover otherwise.
+
+```bash
+# 1. Capture from your live sites (needs Chrome or Edge; saves public/projects/<slug>.jpg)
+npm run shots -- complygh=https://your-app.vercel.app omniguard=https://another-app.com
+
+# 2. Reference them in src/content/site.ts
+image: "/projects/complygh.jpg",
+imageAlt: "ComplyGH dashboard",
+liveUrl: "https://your-app.vercel.app",   // card reads "Live Platform"; View Project opens this
+```
+
+Or drop your own PNG/JPG into `public/projects/` (16:10 works best, about 1440x900). Images must be
+local files: the Content Security Policy only allows images from this site.
+When replacing a screenshot, give it a **new file name** (e.g. `app-v2.jpg`): optimized images are cached
+by URL, so reusing a name can keep serving the old picture.
+
 ## Security
 
 - **Headers** (`next.config.ts`): Content Security Policy, HSTS, `X-Frame-Options: DENY` / `frame-ancestors 'none'`,

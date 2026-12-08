@@ -36,12 +36,26 @@ export interface Project {
   repo: string;
   metric?: string;
   category: "AI" | "Cloud" | "Security" | "Web";
+  /** Short label shown on the card, e.g. "Web App", "API". */
+  kind: string;
+  /**
+   * Screenshot of the running interface, served from /public (e.g. "/projects/complygh-chat.jpg").
+   * Without one, the card shows a generated cover. Create images with `npm run shots`.
+   */
+  image?: string;
+  imageAlt?: string;
+  /** Live deployment. When set the card reads "Live Platform" and "View Project" opens this URL. */
+  liveUrl?: string;
   insights?: TechnicalInsight;
 }
 
 export const flagshipProjects: Project[] = [
   {
     id: "01",
+    kind: "AI Platform",
+    image: "/projects/complygh-chat.jpg",
+    imageAlt: "ComplyGH chat interface with suggested Bank of Ghana regulatory questions",
+    liveUrl: "https://agentic-rag-drab.vercel.app/",
     name: "ComplyGH",
     category: "AI",
     description:
@@ -60,6 +74,10 @@ export const flagshipProjects: Project[] = [
   },
   {
     id: "02",
+    kind: "Cloud Pipeline",
+    image: "/projects/omniguard-dashboard.jpg",
+    imageAlt: "OmniGuard regional analytics dashboard with 24-hour transaction stream and anomaly detection",
+    liveUrl: "https://d2fui87kr2y14y.cloudfront.net/",
     name: "OmniGuard MoMo AML",
     category: "Cloud",
     description:
@@ -78,6 +96,10 @@ export const flagshipProjects: Project[] = [
   },
   {
     id: "03",
+    kind: "Web App",
+    image: "/projects/omnisync-dashboard.jpg",
+    imageAlt: "OmniSync dashboard showing per-network mobile money volumes and a real-time feed",
+    liveUrl: "https://main.djmgbhm1efqjx.amplifyapp.com/",
     name: "OmniSync MoMo Reconciliation",
     category: "Cloud",
     description:
@@ -96,6 +118,7 @@ export const flagshipProjects: Project[] = [
   },
   {
     id: "04",
+    kind: "AI Platform",
     name: "MediChain",
     category: "AI",
     description:
@@ -117,6 +140,7 @@ export const flagshipProjects: Project[] = [
 export const archiveProjects: Project[] = [
   {
     id: "05",
+    kind: "ML Model",
     name: "Credit Card Fraud Detection",
     category: "AI",
     description: "Classification model identifying fraudulent transactions on heavily imbalanced datasets.",
@@ -125,6 +149,7 @@ export const archiveProjects: Project[] = [
   },
   {
     id: "06",
+    kind: "ML Model",
     name: "Diabetes Risk Classification",
     category: "AI",
     description: "Diagnostic classifier evaluating patient health metrics to forecast clinical risk factors.",
@@ -133,6 +158,7 @@ export const archiveProjects: Project[] = [
   },
   {
     id: "07",
+    kind: "ML Model",
     name: "California Housing Estimator",
     category: "AI",
     description: "Regression modeling predicting median housing values across demographic and geographic features.",
@@ -141,6 +167,7 @@ export const archiveProjects: Project[] = [
   },
   {
     id: "08",
+    kind: "API",
     name: "Pulse Check Health API",
     category: "Web",
     description: "Telemetry and diagnostic microservice designed for low-latency backend health evaluation.",
@@ -149,6 +176,10 @@ export const archiveProjects: Project[] = [
   },
   {
     id: "09",
+    kind: "Web App",
+    image: "/projects/messiah-montessori-home.jpg",
+    imageAlt: "Messiah Montessori School website homepage",
+    liveUrl: "https://www.messiahmontessorigh.com/",
     name: "Messiah Montessori Portal",
     category: "Web",
     description: "Full-stack institutional platform coordinating academic records and administration.",
@@ -157,6 +188,10 @@ export const archiveProjects: Project[] = [
   },
   {
     id: "10",
+    kind: "Web App",
+    image: "/projects/nexus-pos-dashboard.jpg",
+    imageAlt: "Nexus POS admin dashboard with revenue, transactions, active products and low stock alerts",
+    liveUrl: "https://nexus-pos-khaki.vercel.app/",
     name: "Nexus Point of Sale",
     category: "Web",
     description: "Retail transaction and inventory engine engineered for synchronized stock management.",
