@@ -1,5 +1,6 @@
 import { certifications, education, site } from "@/content/site";
 import { UIProvider } from "@/components/providers/UIProvider";
+import Aurora from "@/components/Aurora";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
@@ -42,6 +43,7 @@ export default function Home() {
       <a href="#main" className="skip-link btn-pill">
         Skip to content
       </a>
+      <Aurora />
       <div className="grain" aria-hidden="true" />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">

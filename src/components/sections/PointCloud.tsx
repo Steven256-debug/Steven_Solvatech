@@ -196,10 +196,10 @@ export default function PointCloud() {
   }, []);
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    // Masks fade the points themselves (left for text legibility, bottom into the next section)
+    // instead of painting solid paper over them, so the aurora shows through in both themes.
+    <div className="absolute inset-0 pointer-events-none overflow-hidden point-cloud-mask" aria-hidden="true">
       <canvas ref={canvasRef} className="w-full h-full block opacity-80" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-paper)] via-[var(--color-paper)]/70 to-transparent lg:via-[var(--color-paper)]/40" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[var(--color-paper)] to-transparent" />
     </div>
   );
 }

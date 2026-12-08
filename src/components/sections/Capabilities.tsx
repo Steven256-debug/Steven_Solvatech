@@ -59,7 +59,7 @@ export default function Capabilities() {
           })}
         </div>
 
-        <Reveal className="mt-5 grid grid-cols-1 md:grid-cols-3 rounded-[var(--radius-card)] border border-[var(--color-rule)] divide-y md:divide-y-0 md:divide-x divide-[var(--color-rule)] bg-[var(--color-paper-2)]/50">
+        <Reveal className="mt-5 grid grid-cols-1 md:grid-cols-3 rounded-[var(--radius-card)] glass divide-y md:divide-y-0 md:divide-x divide-[var(--color-rule)]">
           {principles.map((p, i) => (
             <div key={p.k} className="p-6">
               <p className="flex items-center gap-2 text-sm text-[var(--color-ink)] mb-1.5">

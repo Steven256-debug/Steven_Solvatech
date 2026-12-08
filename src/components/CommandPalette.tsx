@@ -147,7 +147,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
         transition={{ type: "spring", stiffness: 500, damping: 36 }}
-        className="relative w-full max-w-lg rounded-[16px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/95 backdrop-blur-xl shadow-[0_40px_120px_-20px_var(--shadow-c)] overflow-hidden"
+        className="relative w-full max-w-lg rounded-[22px] glass-strong overflow-hidden"
       >
         <div className="flex items-center gap-3 px-4 border-b border-[var(--color-rule)]">
           <Search className="w-4 h-4 text-[var(--color-muted)] shrink-0" aria-hidden="true" />
@@ -198,7 +198,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
                   {selected && (
                     <motion.span
                       layoutId={`${uid}-hl`}
-                      className="absolute inset-0 rounded-[10px] bg-[var(--color-paper-3)] border border-[var(--color-rule-2)]"
+                      className="absolute inset-0 rounded-[10px] glass"
                       transition={{ type: "spring", stiffness: 600, damping: 40 }}
                       aria-hidden="true"
                     />

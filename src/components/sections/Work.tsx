@@ -61,7 +61,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
   const isLive = Boolean(p.liveUrl);
 
   return (
-    <article className="group relative h-full flex flex-col rounded-[20px] border border-[var(--color-rule)] bg-[var(--color-paper-2)] overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-[color-mix(in_oklab,var(--color-accent)_45%,var(--color-rule))] hover:shadow-[0_30px_70px_-30px_var(--shadow-c),0_0_0_1px_color-mix(in_oklab,var(--color-accent)_14%,transparent)] focus-within:border-[var(--color-accent)]">
+    <article className="group relative h-full flex flex-col rounded-[20px] glass overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-[color-mix(in_oklab,var(--color-accent)_45%,var(--color-rule))] hover:shadow-[0_30px_70px_-30px_var(--shadow-c),0_0_0_1px_color-mix(in_oklab,var(--color-accent)_14%,transparent)] focus-within:border-[var(--color-accent)]">
       {/* Media */}
       <div className="p-2.5 pb-0">
         <div className={cn("relative overflow-hidden rounded-[14px] bg-[var(--color-paper-3)]", compact ? "aspect-[16/9]" : "aspect-[16/9] md:aspect-[9/4]")}>
@@ -77,7 +77,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
           ) : (
             <GeneratedCover project={p} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" aria-hidden="true" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--media-shade)] via-transparent to-transparent pointer-events-none" aria-hidden="true" />
 
           {/* Arrow badge */}
           <span
@@ -88,7 +88,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
           </span>
 
           {p.metric && (
-            <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-[var(--color-paper)]/80 backdrop-blur-md border border-[var(--color-rule-2)] text-[var(--color-accent)]">
+            <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full glass-strong text-[var(--color-accent)]">
               <span className="w-1 h-1 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
               {p.metric}
             </span>
@@ -110,7 +110,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
               <span className="visually-hidden"> ({isLive ? "live site" : "repository"}, opens in a new tab)</span>
             </a>
           </h3>
-          <span className="shrink-0 mt-1 text-[10.5px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full bg-[var(--color-paper-3)] border border-[var(--color-rule-2)] text-[var(--color-ink-2)]">
+          <span className="shrink-0 mt-1 text-[10.5px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full glass text-[var(--color-ink-2)]">
             {p.kind}
           </span>
         </div>
@@ -252,6 +252,7 @@ function GeneratedCover({ project: p }: { project: Project }) {
   const shift = (parseInt(p.id, 10) * 37) % 60;
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ ["--shift" as string]: `${shift}deg` }} aria-hidden="true">
+      <div className="gen-cover-tint absolute inset-0" />
       <div className="absolute inset-0 bg-grid opacity-70" />
       <div
         className="absolute left-1/2 top-1/2 w-80 h-80 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 transition-transform duration-[1200ms] ease-out group-hover:scale-125"
@@ -260,7 +261,7 @@ function GeneratedCover({ project: p }: { project: Project }) {
       {/* Orbit rings */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full border border-[var(--color-rule-2)] opacity-70 transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-[var(--color-rule)] opacity-60 transition-transform duration-[1800ms] ease-out group-hover:scale-105" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-20 h-20 rounded-[22px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/70 backdrop-blur-md shadow-[0_20px_50px_-15px_var(--shadow-c)] transition-transform duration-500 ease-out group-hover:-translate-y-[54%] group-hover:rotate-[-4deg]">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-20 h-20 rounded-[22px] glass-strong transition-transform duration-500 ease-out group-hover:-translate-y-[54%] group-hover:rotate-[-4deg]">
         <Icon className="w-9 h-9 text-[var(--color-accent)]" />
       </div>
       <span className="absolute left-4 top-4 eyebrow !text-[10px]">
@@ -283,7 +284,7 @@ function Archive() {
           <p className="eyebrow mb-2">Archive</p>
           <h3 className="text-2xl sm:text-3xl font-light text-[var(--color-ink)] max-w-none">More things I&apos;ve built</h3>
         </div>
-        <div role="group" aria-label="Filter archive" className="self-start sm:self-auto inline-flex p-1 rounded-full border border-[var(--color-rule)] bg-[var(--color-paper-2)]">
+        <div role="group" aria-label="Filter archive" className="self-start sm:self-auto inline-flex p-1 rounded-full glass">
           <LayoutGroup id="archive-filter">
             {FILTERS.map((f) => (
               <button

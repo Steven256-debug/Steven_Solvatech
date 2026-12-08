@@ -15,7 +15,7 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 export default function TechMarquee() {
   return (
-    <section aria-label="Technologies I work with" className="relative py-7 border-y border-[var(--color-rule)] bg-[var(--color-paper-2)]/40">
+    <section aria-label="Technologies I work with" className="relative py-7 glass border-x-0 rounded-none">
       <div className="marquee">
         <Row />
         <Row hidden />

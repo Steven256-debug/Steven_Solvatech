@@ -25,7 +25,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode (sunrise)" : "Switch to dark mode (sunset)"}
       title={isDark ? "Let the sun rise" : "Let the sun set"}
       className={cn(
-        "group relative grid place-items-center w-9 h-9 rounded-full border border-[var(--color-rule)] text-[var(--color-ink-2)] hover:text-[var(--color-accent)] hover:border-[var(--color-rule-2)] transition-colors cursor-pointer overflow-hidden disabled:cursor-wait",
+        "group relative grid place-items-center w-9 h-9 rounded-full glass text-[var(--color-ink-2)] hover:text-[var(--color-accent)] transition-colors cursor-pointer overflow-hidden disabled:cursor-wait",
         className
       )}
     >

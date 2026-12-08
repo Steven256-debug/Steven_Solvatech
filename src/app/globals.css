@@ -76,7 +76,10 @@
   --spot-o: 0;
   position: relative;
   isolation: isolate;
-  background: var(--color-paper-2);
+  background: var(--glass-tint), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -90,7 +93,7 @@
   transition: opacity var(--dur-long) var(--ease-out);
   background: radial-gradient(
     420px circle at var(--mx) var(--my),
-    color-mix(in oklab, var(--color-accent) 9%, transparent),
+    var(--spot-color),
     transparent 60%
   );
 }
@@ -244,11 +247,13 @@
   transform: translateX(120%);
 }
 .btn-pill-line {
-  border: 1px solid var(--color-rule-2);
-  background: color-mix(in oklab, var(--color-paper-2) 60%, transparent);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-tint), var(--glass-bg);
   color: var(--color-ink);
   font-weight: 400;
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
 }
 .btn-pill-line:hover {
   border-color: var(--color-accent);
@@ -269,7 +274,7 @@
   padding: 5px 8px;
   border-radius: 999px;
   border: 1px solid var(--color-rule);
-  background: color-mix(in oklab, var(--color-paper-3) 70%, transparent);
+  background: var(--chip-bg);
   color: var(--color-ink-2);
   white-space: nowrap;
 }
@@ -329,4 +334,118 @@ kbd {
 }
 @keyframes word-rise {
   from { transform: translateY(110%) rotate(4deg); }
+}
+
+/* ─── Glass (Apple-inspired) ─────────────────────────────────
+   Translucent fill + backdrop blur/saturation, a bright top edge,
+   hairline rim and soft depth. Dark theme keeps it near-opaque. */
+@layer components {
+.glass,
+.glass-strong {
+  background: var(--glass-tint), var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+.glass-strong {
+  background: var(--glass-tint), var(--glass-bg-strong);
+}
+}
+
+/* Light mode: soften the editorial corner ticks into Apple-style rounded glass. */
+:root[data-theme="light"] .ticks::before {
+  display: none;
+}
+:root[data-theme="light"] .spotlight {
+  border-color: var(--glass-border) !important;
+}
+:root[data-theme="light"] .chip {
+  border-color: rgba(20, 30, 50, 0.08);
+  -webkit-backdrop-filter: blur(10px) saturate(1.6);
+  backdrop-filter: blur(10px) saturate(1.6);
+}
+
+/* ─── Aurora: the living light behind the glass ─────────────
+   Large soft radial fields that drift on long, offset loops; a scroll-linked
+   layer shifts the palette as you move down the page, and a cursor light
+   follows the pointer. Pure gradients (no filter blur) keep it cheap. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--aurora-o);
+  transition: opacity 600ms var(--ease-out);
+}
+.aurora-scroll {
+  position: absolute;
+  inset: -20%;
+}
+@supports (animation-timeline: scroll()) {
+  .aurora-scroll {
+    animation: aurora-scroll linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes aurora-scroll {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(0, -8%, 0) rotate(28deg); }
+}
+.aurora-blob {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+.aurora-blob:nth-child(1) { background: radial-gradient(circle, var(--aurora-1), transparent 62%); left: -8%; top: -10%; animation: drift-a 26s ease-in-out infinite alternate; }
+.aurora-blob:nth-child(2) { background: radial-gradient(circle, var(--aurora-2), transparent 62%); right: -14%; top: 4%; animation: drift-b 32s ease-in-out infinite alternate; }
+.aurora-blob:nth-child(3) { background: radial-gradient(circle, var(--aurora-3), transparent 62%); left: 18%; bottom: -24%; animation: drift-c 38s ease-in-out infinite alternate; }
+.aurora-blob:nth-child(4) { background: radial-gradient(circle, var(--aurora-4), transparent 62%); right: 6%; bottom: -12%; animation: drift-d 30s ease-in-out infinite alternate; }
+.aurora-blob:nth-child(5) { background: radial-gradient(circle, var(--aurora-5), transparent 62%); left: 34%; top: 22%; width: 44vmax; height: 44vmax; animation: drift-e 24s ease-in-out infinite alternate; }
+@keyframes drift-a { to { transform: translate3d(18vw, 14vh, 0) scale(1.15); } }
+@keyframes drift-b { to { transform: translate3d(-22vw, 18vh, 0) scale(0.9); } }
+@keyframes drift-c { to { transform: translate3d(16vw, -20vh, 0) scale(1.2); } }
+@keyframes drift-d { to { transform: translate3d(-14vw, -16vh, 0) scale(1.1); } }
+@keyframes drift-e { to { transform: translate3d(-12vw, 12vh, 0) scale(1.25) rotate(40deg); } }
+
+.aurora-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 56vmin;
+  height: 56vmin;
+  margin: -28vmin 0 0 -28vmin;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cursor-light), transparent 65%);
+  transform: translate3d(var(--cx, 50vw), var(--cy, 30vh), 0);
+  transition: opacity 600ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .aurora-scroll { animation: none !important; }
+  .aurora-cursor { display: none; }
+}
+
+/* Phones: keep the aurora still so frosted surfaces aren't re-blurred every frame. */
+@media (max-width: 768px), (pointer: coarse) {
+  .aurora-blob { animation: none; }
+  .aurora-cursor { display: none; }
+}
+
+.point-cloud-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 30%, #000 60%), linear-gradient(to bottom, #000 45%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 30%, #000 60%), linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Generated project covers: pastel glass wash in light mode, hue-shifted per card. */
+.gen-cover-tint {
+  background-image: var(--cover-tint);
+  filter: hue-rotate(var(--shift, 0deg));
 }

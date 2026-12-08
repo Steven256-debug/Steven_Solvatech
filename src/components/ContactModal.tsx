@@ -188,7 +188,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 340, damping: 32, mass: 0.8 }}
-            className="relative w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin] bg-[var(--color-paper-2)] border border-[var(--color-rule-2)] rounded-t-[20px] sm:rounded-[16px] shadow-[0_40px_120px_-20px_var(--shadow-c)]"
+            className="relative w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin] glass-strong rounded-t-[24px] sm:rounded-[24px]"
           >
             {/* Progress hairline while sending */}
             <AnimatePresence>

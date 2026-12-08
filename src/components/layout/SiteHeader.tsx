@@ -61,7 +61,7 @@ export default function SiteHeader() {
           className={cn(
             "mx-auto max-w-[1200px] rounded-full border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500",
             scrolled || menuOpen
-              ? "bg-[var(--color-paper)]/70 border-[var(--color-rule-2)] backdrop-blur-xl shadow-[0_10px_40px_-12px_var(--shadow-c)]"
+              ? "glass-strong"
               : "bg-transparent border-transparent"
           )}
         >
@@ -96,7 +96,7 @@ export default function SiteHeader() {
                         {isActive && (
                           <motion.span
                             layoutId="nav-active"
-                            className="absolute inset-0 rounded-full bg-[var(--color-paper-3)] border border-[var(--color-rule-2)]"
+                            className="absolute inset-0 rounded-full glass"
                             transition={{ type: "spring", stiffness: 380, damping: 32 }}
                             aria-hidden="true"
                           />
@@ -114,7 +114,7 @@ export default function SiteHeader() {
               <button
                 type="button"
                 onClick={openPalette}
-                className="hidden lg:inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded-full border border-[var(--color-rule)] text-[var(--color-muted)] hover:text-[var(--color-ink)] hover:border-[var(--color-rule-2)] transition-colors text-xs cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-2 h-9 pl-3 pr-2 rounded-full glass text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors text-xs cursor-pointer"
                 aria-label="Open command menu"
                 aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
               >
@@ -136,7 +136,7 @@ export default function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}
-                className="md:hidden grid place-items-center w-10 h-10 rounded-full border border-[var(--color-rule-2)] text-[var(--color-ink)] cursor-pointer"
+                className="md:hidden grid place-items-center w-10 h-10 rounded-full glass text-[var(--color-ink)] cursor-pointer"
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
@@ -166,7 +166,7 @@ export default function SiteHeader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-[24px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/90 backdrop-blur-xl p-3 shadow-[0_20px_60px_-12px_var(--shadow-c)]"
+              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-[24px] glass-strong p-3"
             >
               <ul className="flex flex-col">
                 {navLinks.map((link, i) => (

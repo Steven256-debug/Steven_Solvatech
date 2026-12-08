@@ -56,7 +56,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-7">
             <div
-              className="rise inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 max-w-full rounded-full border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/70 backdrop-blur-md text-xs mb-8"
+              className="rise inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 max-w-full rounded-full glass text-xs mb-8"
             >
               <span className="relative flex h-5 items-center gap-1.5 px-2 rounded-full bg-[var(--color-accent)]/12 text-[var(--color-accent)] font-medium whitespace-nowrap shrink-0">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -198,7 +198,7 @@ function DossierCard() {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-        className="ticks relative rounded-[20px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/80 backdrop-blur-xl p-5 sm:p-6 shadow-[0_40px_100px_-30px_var(--shadow-c)]"
+        className="ticks relative rounded-[24px] glass-strong p-5 sm:p-6"
       >
         <motion.div className="absolute inset-0 rounded-[20px] pointer-events-none" style={{ background: glare }} aria-hidden="true" />
 
