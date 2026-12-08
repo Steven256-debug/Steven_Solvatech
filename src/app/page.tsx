@@ -4,7 +4,6 @@ import Aurora from "@/components/Aurora";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import Hero from "@/components/sections/Hero";
-import TechMarquee from "@/components/sections/TechMarquee";
 import Work from "@/components/sections/Work";
 import Capabilities from "@/components/sections/Capabilities";
 import Experience from "@/components/sections/Experience";
@@ -44,11 +43,9 @@ export default function Home() {
         Skip to content
       </a>
       <Aurora />
-      <div className="grain" aria-hidden="true" />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <TechMarquee />
         <Work />
         <Capabilities />
         <Experience />

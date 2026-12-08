@@ -1,15 +1,6 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  type HTMLMotionProps,
-  type Variants,
-} from "framer-motion";
+import { animate, motion, useInView, useReducedMotion, type HTMLMotionProps, type Variants } from "framer-motion";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -125,7 +116,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      <span aria-hidden="true">{display.toFixed(decimals).padStart(decimals ? 0 : 2, "0")}</span>
+      <span aria-hidden="true">{display.toFixed(decimals)}</span>
       <span className="visually-hidden">{value.toFixed(decimals)}</span>
     </span>
   );
@@ -153,31 +144,5 @@ export function Spotlight({
       <span className="spotlight-border" aria-hidden="true" />
       {children}
     </Tag>
-  );
-}
-
-/** Pulls its child toward the pointer. Inert on touch and for reduced motion. */
-export function Magnetic({ children, strength = 0.28, className }: { children: ReactNode; strength?: number; className?: string }) {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 18, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
-
-  const onMove = (e: PointerEvent<HTMLSpanElement>) => {
-    if (reduce || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - (r.left + r.width / 2)) * strength);
-    y.set((e.clientY - (r.top + r.height / 2)) * strength);
-  };
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.span style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={reset} className={cn("inline-flex", className)}>
-      {children}
-    </motion.span>
   );
 }

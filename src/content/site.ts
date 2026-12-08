@@ -1,6 +1,6 @@
 /**
  * Single source of truth for all portfolio content.
- * Copy rule: no em or en dashes in visible wording.
+ * Voice: plain, specific, first person. No slogans, no em or en dashes.
  */
 
 export const site = {
@@ -8,9 +8,9 @@ export const site = {
   shortName: "Steven",
   initials: "SA",
   url: "https://stevenasante-poku.dev",
-  title: "Steven Asante-Poku Jnr | Full-Stack Developer, ML & Cybersecurity Engineer",
+  title: "Steven Asante-Poku Jnr | Full-Stack Engineer, AI & Cloud Security",
   description:
-    "Full-Stack, Cloud & AI Solutions Developer blending applied machine learning, hands-on AWS architecture, and cybersecurity fundamentals.",
+    "Full-stack engineer in Accra building AI and cloud systems for financial services: regulatory assistants, fraud detection and real-time payment reconciliation on AWS.",
   location: "Accra, Ghana",
   timeZone: "Africa/Accra",
   email: "steventesla756@gmail.com",
@@ -29,174 +29,177 @@ export interface TechnicalInsight {
 }
 
 export interface Project {
-  id: string;
+  slug: string;
   name: string;
+  /** One line for cards. */
+  summary: string;
+  /** Longer description for the case-study sheet. */
   description: string;
+  /** Short type label, e.g. "AI assistant", "Web app". */
+  kind: string;
+  category: "AI" | "Cloud" | "Web";
   tags: string[];
   repo: string;
-  metric?: string;
-  category: "AI" | "Cloud" | "Security" | "Web";
-  /** Short label shown on the card, e.g. "Web App", "API". */
-  kind: string;
+  /** Live deployment; shown as the primary action. */
+  liveUrl?: string;
   /**
-   * Screenshot of the running interface, served from /public (e.g. "/projects/complygh-chat.jpg").
-   * Without one, the card shows a generated cover. Create images with `npm run shots`.
+   * Screenshot of the running interface, served from /public. Give replacements a new
+   * file name: optimized images are cached by URL. Capture with `npm run shots`.
    */
   image?: string;
   imageAlt?: string;
-  /** Live deployment. When set the card reads "Live Platform" and "View Project" opens this URL. */
-  liveUrl?: string;
+  metric?: { value: string; label: string };
+  award?: string;
   insights?: TechnicalInsight;
 }
 
-export const flagshipProjects: Project[] = [
+/** Products running in production, shown as screenshot cards. */
+export const featuredProjects: Project[] = [
   {
-    id: "01",
-    kind: "AI Platform",
+    slug: "complygh",
+    name: "ComplyGH",
+    summary: "An AI assistant that answers Bank of Ghana compliance questions and cites the directive it relied on.",
+    description:
+      "Agentic RAG assistant for financial institutions navigating Bank of Ghana directives. It retrieves the relevant supervisory guidance, answers in plain language and links every answer back to its source, turning compliance triage into a quick, checkable query.",
+    kind: "AI assistant",
+    category: "AI",
+    tags: ["Agentic RAG", "LangChain", "Vector DB", "Next.js"],
+    repo: "https://github.com/Steven256-debug/Agentic_RAG",
+    liveUrl: "https://agentic-rag-drab.vercel.app/",
     image: "/projects/complygh-chat.jpg",
     imageAlt: "ComplyGH chat interface with suggested Bank of Ghana regulatory questions",
-    liveUrl: "https://agentic-rag-drab.vercel.app/",
-    name: "ComplyGH",
-    category: "AI",
-    description:
-      "Agentic RAG assistant engineered for financial institutions navigating Bank of Ghana directives. Synthesizes supervisory guidelines through vector retrieval to automate compliance triage.",
-    tags: ["Agentic RAG", "LangChain", "Vector DB", "FinTech"],
-    repo: "https://github.com/Steven256-debug/Agentic_RAG",
-    metric: "Autonomous RegTech AI",
     insights: {
       architecture:
         "Multi-stage vector retrieval pipeline with LangChain orchestrating recursive document chunking across supervisory directives.",
       security:
-        "Source-attributed grounded generation, so every answer traces back to Bank of Ghana regulatory text.",
-      impact:
-        "Turned manual compliance audit checks into sub-second semantic queries with verifiable citation links.",
+        "Source-attributed grounded generation, so every answer traces back to Bank of Ghana regulatory text. Temporary chats are never written to history.",
+      impact: "Turns manual compliance look-ups into sub-second semantic queries with verifiable citation links.",
     },
   },
   {
-    id: "02",
-    kind: "Cloud Pipeline",
+    slug: "omniguard",
+    name: "OmniGuard MoMo AML",
+    summary: "Real-time anti-money-laundering detection for mobile money, from transaction stream to analyst triage.",
+    description:
+      "Serverless AML pipeline that scores mobile money transactions as they arrive, links accounts into syndicate networks and routes only the uncertain cases to analysts. Built with Amazon SageMaker, Neptune graph analytics and AWS Entity Resolution.",
+    kind: "Cloud platform",
+    category: "Cloud",
+    tags: ["SageMaker", "Neptune", "Entity Resolution", "React"],
+    repo: "https://github.com/Steven256-debug/omniguard-momo-aml",
+    liveUrl: "https://d2fui87kr2y14y.cloudfront.net/",
     image: "/projects/omniguard-dashboard.jpg",
     imageAlt: "OmniGuard regional analytics dashboard with 24-hour transaction stream and anomaly detection",
-    liveUrl: "https://d2fui87kr2y14y.cloudfront.net/",
-    name: "OmniGuard MoMo AML",
-    category: "Cloud",
-    description:
-      "Serverless anti-money-laundering pipeline built with Amazon SageMaker, Neptune graph analytics, and AWS Entity Resolution to uncover mule rings in real time.",
-    tags: ["SageMaker", "Neptune Graph", "Machine Learning", "Fraud Detection"],
-    repo: "https://github.com/Steven256-debug/omniguard-momo-aml",
-    metric: "93.5% alert automation",
+    metric: { value: "93.5%", label: "of alert triage automated" },
     insights: {
       architecture:
         "SageMaker inference combined with Amazon Neptune graph analytics to detect circular fund routing and mule accounts.",
-      security:
-        "IAM-scoped ingestion pipeline with Amazon Macie protecting customer PII in cloud data stores.",
-      impact:
-        "Automated 93.5% of high-volume triage alerts through a three-tier statistical confidence engine.",
+      security: "IAM-scoped ingestion pipeline with Amazon Macie protecting customer PII in cloud data stores.",
+      impact: "Automated 93.5% of high-volume triage alerts through a three-tier statistical confidence engine.",
     },
   },
   {
-    id: "03",
-    kind: "Web App",
+    slug: "omnisync",
+    name: "OmniSync MoMo",
+    summary: "Reconciles mobile money payments across MTN, Telecel and AT in real time, replacing settlement spreadsheets.",
+    description:
+      "Event-driven serverless ledger that ingests payment webhooks from MTN, Telecel and AT, verifies them and keeps a single reconciled balance per network. Merchants see a live feed and per-network totals instead of reconciling spreadsheets at the end of the day.",
+    kind: "Web app",
+    category: "Cloud",
+    tags: ["AWS Lambda", "DynamoDB", "Event-driven", "React"],
+    repo: "https://github.com/Steven256-debug/omnisync-momo-reconciliation",
+    liveUrl: "https://main.djmgbhm1efqjx.amplifyapp.com/",
     image: "/projects/omnisync-dashboard.jpg",
     imageAlt: "OmniSync dashboard showing per-network mobile money volumes and a real-time feed",
-    liveUrl: "https://main.djmgbhm1efqjx.amplifyapp.com/",
-    name: "OmniSync MoMo Reconciliation",
-    category: "Cloud",
-    description:
-      "Event-driven serverless ledger reconciling mobile money payments across MTN, Telecel, and AT in real time. Replaced manual settlement spreadsheets with an HMAC-verified pipeline.",
-    tags: ["AWS Lambda", "DynamoDB", "Event-Driven", "React"],
-    repo: "https://github.com/Steven256-debug/omnisync-momo-reconciliation",
-    metric: "Real-time unified ledger",
     insights: {
       architecture:
-        "Event-driven services connecting MTN, Telecel, and AT webhooks into DynamoDB with transactional idempotency.",
-      security:
-        "HMAC SHA-256 webhook validation and AWS Secrets Manager key rotation protecting payment payloads.",
-      impact:
-        "Eliminated manual spreadsheet settlement runs, achieving real-time balance parity across networks.",
+        "Event-driven services connecting MTN, Telecel and AT webhooks into DynamoDB with transactional idempotency.",
+      security: "HMAC SHA-256 webhook validation and AWS Secrets Manager key rotation protecting payment payloads.",
+      impact: "Eliminated manual spreadsheet settlement runs, keeping balances in step across networks in real time.",
     },
   },
   {
-    id: "04",
-    kind: "AI Platform",
-    name: "MediChain",
-    category: "AI",
+    slug: "nexus-pos",
+    name: "Nexus POS",
+    summary: "Point of sale and inventory system with branch-level revenue, sales history and low-stock alerts.",
     description:
-      "Third place at the AWS GenAI Hackathon. Co-engineered an AI-powered health records system on Cognito, DynamoDB, Lambda, and Amazon Bedrock foundation models.",
-    tags: ["AWS Bedrock", "GenAI", "HealthTech", "Award Winner"],
-    repo: "https://github.com/Steven256-debug",
-    metric: "3rd place, AWS Hackathon",
-    insights: {
-      architecture:
-        "Bedrock generative pipeline orchestrating health summary extraction from clinical records via Lambda workers.",
-      security:
-        "Cognito role-based access control with AES-256 encrypted DynamoDB tables for patient record privacy.",
-      impact:
-        "Awarded 3rd place at the AWS GenAI Hackathon for rapid, privacy-conscious diagnostic assistance.",
-    },
+      "Retail transaction and inventory engine for synchronized stock management. Staff sell from a dedicated POS terminal while managers track the day's revenue, transactions, active products and items that need reordering.",
+    kind: "Web app",
+    category: "Web",
+    tags: ["PostgreSQL", "Inventory", "Point of sale", "Dashboards"],
+    repo: "https://github.com/Steven256-debug/Nexus_POS",
+    liveUrl: "https://nexus-pos-khaki.vercel.app/",
+    image: "/projects/nexus-pos-dashboard.jpg",
+    imageAlt: "Nexus POS admin dashboard with revenue, transactions, active products and low stock alerts",
+  },
+  {
+    slug: "messiah-montessori",
+    name: "Messiah Montessori School",
+    summary: "Website and admissions front door for a creche to JHS day and boarding school in Manso-Antoakrom.",
+    description:
+      "Full-stack institutional platform for Messiah Montessori School: the public website for programs, admissions, news and campus tours, plus the tools behind it for coordinating academic records and administration.",
+    kind: "Website",
+    category: "Web",
+    tags: ["Full-stack", "CMS", "Database"],
+    repo: "https://github.com/Steven256-debug/Messiah-Montessori-School",
+    liveUrl: "https://www.messiahmontessorigh.com/",
+    image: "/projects/messiah-montessori-home.jpg",
+    imageAlt: "Messiah Montessori School website homepage",
   },
 ];
 
-export const archiveProjects: Project[] = [
+/** Research, models and earlier builds, shown as a compact list. */
+export const otherProjects: Project[] = [
   {
-    id: "05",
-    kind: "ML Model",
-    name: "Credit Card Fraud Detection",
+    slug: "medichain",
+    name: "MediChain",
+    summary: "AI health records on Amazon Bedrock with Cognito access control and encrypted storage.",
+    description:
+      "Co-engineered an AI-powered health records system on Cognito, DynamoDB, Lambda and Amazon Bedrock foundation models.",
+    kind: "Hackathon",
     category: "AI",
+    tags: ["Bedrock", "Cognito", "DynamoDB"],
+    repo: "https://github.com/Steven256-debug",
+    award: "3rd place, AWS GenAI Hackathon",
+  },
+  {
+    slug: "fraud-detection",
+    name: "Credit Card Fraud Detection",
+    summary: "Classifier for fraudulent transactions on a heavily imbalanced dataset.",
     description: "Classification model identifying fraudulent transactions on heavily imbalanced datasets.",
-    tags: ["Python", "Pandas", "Scikit-learn"],
+    kind: "ML model",
+    category: "AI",
+    tags: ["Python", "Scikit-learn"],
     repo: "https://github.com/Steven256-debug/Credit-card-fraud-detection",
   },
   {
-    id: "06",
-    kind: "ML Model",
+    slug: "diabetes-risk",
     name: "Diabetes Risk Classification",
-    category: "AI",
+    summary: "Predicts clinical risk from patient health metrics.",
     description: "Diagnostic classifier evaluating patient health metrics to forecast clinical risk factors.",
-    tags: ["Machine Learning", "Healthcare", "Python"],
+    kind: "ML model",
+    category: "AI",
+    tags: ["Python", "Healthcare"],
     repo: "https://github.com/Steven256-debug/Diabetes-Classification.",
   },
   {
-    id: "07",
-    kind: "ML Model",
-    name: "California Housing Estimator",
-    category: "AI",
-    description: "Regression modeling predicting median housing values across demographic and geographic features.",
-    tags: ["Python", "Scikit-learn", "Regression"],
-    repo: "https://github.com/Steven256-debug",
-  },
-  {
-    id: "08",
-    kind: "API",
+    slug: "pulse-check",
     name: "Pulse Check Health API",
-    category: "Web",
+    summary: "Low-latency health and telemetry endpoint for backend services.",
     description: "Telemetry and diagnostic microservice designed for low-latency backend health evaluation.",
-    tags: ["API Design", "Backend", "Python"],
+    kind: "API",
+    category: "Web",
+    tags: ["Python", "API design"],
     repo: "https://github.com/Steven256-debug/Pulse-Check-API",
   },
   {
-    id: "09",
-    kind: "Web App",
-    image: "/projects/messiah-montessori-home.jpg",
-    imageAlt: "Messiah Montessori School website homepage",
-    liveUrl: "https://www.messiahmontessorigh.com/",
-    name: "Messiah Montessori Portal",
-    category: "Web",
-    description: "Full-stack institutional platform coordinating academic records and administration.",
-    tags: ["Full-Stack", "Web", "Database"],
-    repo: "https://github.com/Steven256-debug/Messiah-Montessori-School",
-  },
-  {
-    id: "10",
-    kind: "Web App",
-    image: "/projects/nexus-pos-dashboard.jpg",
-    imageAlt: "Nexus POS admin dashboard with revenue, transactions, active products and low stock alerts",
-    liveUrl: "https://nexus-pos-khaki.vercel.app/",
-    name: "Nexus Point of Sale",
-    category: "Web",
-    description: "Retail transaction and inventory engine engineered for synchronized stock management.",
-    tags: ["Software Engineering", "PostgreSQL", "Systems"],
-    repo: "https://github.com/Steven256-debug/Nexus_POS",
+    slug: "housing-estimator",
+    name: "California Housing Estimator",
+    summary: "Regression model for median house values from demographic and geographic features.",
+    description: "Regression modeling predicting median housing values across demographic and geographic features.",
+    kind: "ML model",
+    category: "AI",
+    tags: ["Python", "Regression"],
+    repo: "https://github.com/Steven256-debug",
   },
 ];
 
@@ -211,35 +214,31 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     role: "Research Assistant, AI & Knowledge Systems",
-    organization: "Institutional Research Project",
-    period: "2024 to Present",
-    detail:
-      "Developed RAG-based knowledge retrieval architectures, boosting citation accuracy through systematic index optimization.",
-    tags: ["RAG", "Vector Search", "Evaluation"],
+    organization: "Institutional research project",
+    period: "2024 to present",
+    detail: "Building RAG-based knowledge retrieval systems and improving citation accuracy through systematic index optimization.",
+    tags: ["RAG", "Vector search", "Evaluation"],
   },
   {
     role: "Cybersecurity Analyst Intern",
     organization: "DATACOM",
     period: "Nov 2023 to Jan 2025",
-    detail:
-      "Conducted simulated risk assessments and APT breach investigations aligned with NIST cybersecurity guidelines.",
-    tags: ["NIST", "APT Analysis", "Risk"],
+    detail: "Ran simulated risk assessments and APT breach investigations aligned with NIST cybersecurity guidelines.",
+    tags: ["NIST", "APT analysis", "Risk"],
   },
   {
     role: "AI Developer, Academic Performance Analytics",
-    organization: "University Project",
+    organization: "University project",
     period: "2023 to 2024",
-    detail:
-      "Trained predictive student analytics models to identify academic progression indicators and remediation alerts.",
+    detail: "Trained predictive models that flag students who need support early, from academic progression indicators.",
     tags: ["Predictive ML", "Analytics"],
   },
   {
     role: "IT Infrastructure Support Specialist",
     organization: "Amansie West Rural Bank PLC",
     period: "Jun 2023 to Sep 2023",
-    detail:
-      "Maintained core banking hardware and workstation security, refining disaster recovery protocols and ticket resolution.",
-    tags: ["Banking IT", "DR", "Endpoint Security"],
+    detail: "Maintained core banking hardware and workstation security, and tightened disaster recovery and ticket resolution.",
+    tags: ["Banking IT", "Disaster recovery", "Endpoint security"],
   },
 ];
 
@@ -255,90 +254,64 @@ export interface Competency {
 export const competencies: Competency[] = [
   {
     icon: "cpu",
-    title: "Machine Learning & AI",
-    desc: "Retrieval-Augmented Generation, explainable AI, anomaly detection, and classification pipelines built for production.",
-    tools: ["Python", "Scikit-learn", "Pandas", "LangChain", "Vector DB"],
+    title: "Applied AI",
+    desc: "Retrieval-augmented generation, anomaly detection and classification models, taken from notebook to a product people use.",
+    tools: ["Python", "LangChain", "Scikit-learn", "Vector DBs"],
   },
   {
     icon: "cloud",
-    title: "Cloud Architecture",
-    desc: "Resilient event-driven systems on AWS with serverless functions, graph databases, and managed ML endpoints.",
-    tools: ["Lambda", "SageMaker", "DynamoDB", "Neptune", "API Gateway"],
+    title: "Cloud architecture",
+    desc: "Event-driven, serverless systems on AWS that stay fast and cheap at low volume and hold up at high volume.",
+    tools: ["Lambda", "DynamoDB", "SageMaker", "Neptune"],
   },
   {
     icon: "shield",
-    title: "Cybersecurity & Defense",
-    desc: "Threat surface assessment, APT breach reconstruction, dark web monitoring, and NIST framework alignment.",
-    tools: ["NIST", "Amazon Macie", "Blue Team", "Threat Triage"],
+    title: "Security",
+    desc: "Threat assessment, breach investigation and NIST-aligned controls, applied to the systems I build from the start.",
+    tools: ["NIST CSF", "Amazon Macie", "IAM", "Threat triage"],
   },
   {
     icon: "terminal",
-    title: "Full-Stack Engineering",
-    desc: "Accessible Next.js interfaces, type-safe API layers, careful schema design, and automated delivery pipelines.",
-    tools: ["React", "Next.js", "TypeScript", "Node.js", "SQL", "CI/CD"],
+    title: "Full-stack engineering",
+    desc: "Accessible React and Next.js interfaces, typed APIs, careful data models and automated deployment.",
+    tools: ["TypeScript", "Next.js", "Node.js", "PostgreSQL"],
   },
 ];
 
 export const education = {
   name: "BSc Information Technology",
   status: "Completed",
-  focus: "Software Engineering, Applied Machine Learning, Cloud Systems & Information Security",
+  focus: "Software engineering, applied machine learning, cloud systems and information security.",
 };
 
 export interface Certification {
   name: string;
   issuer: string;
-  date: string;
+  /** Issue date, when known. */
+  date?: string;
+  /** Credential type, e.g. "Specialization". */
+  detail?: string;
 }
 
 export const certifications: Certification[] = [
   { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", date: "Aug 2026" },
-  { name: "Google Cybersecurity Professional", issuer: "Google", date: "Professional" },
-  { name: "Application of Data Science", issuer: "The University of Tokyo", date: "Specialization" },
+  { name: "Google Cybersecurity", issuer: "Google", detail: "Professional certificate" },
+  { name: "Application of Data Science", issuer: "The University of Tokyo", detail: "Specialization" },
   { name: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "Nov 2024" },
   { name: "Dark Web Operations & Analysis", issuer: "Security Blue Team", date: "Nov 2024" },
-  { name: "Cybersecurity Virtual Internship", issuer: "DATACOM", date: "APT Analysis" },
-];
-
-export const rotatingRoles = [
-  "Full-Stack Engineering",
-  "Machine Learning & AI",
-  "Agentic RAG & RegTech",
-  "Cybersecurity",
-  "Cloud Architecture",
-];
-
-export const techStack = [
-  "Python",
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Node.js",
-  "AWS Lambda",
-  "SageMaker",
-  "Bedrock",
-  "DynamoDB",
-  "Neptune",
-  "LangChain",
-  "Vector DB",
-  "Scikit-learn",
-  "Pandas",
-  "PostgreSQL",
-  "NIST CSF",
-  "Amazon Macie",
-  "CI/CD",
+  { name: "Cybersecurity Virtual Internship", issuer: "DATACOM", detail: "APT analysis" },
 ];
 
 export const navLinks = [
   { id: "work", label: "Work" },
-  { id: "capabilities", label: "Capabilities" },
+  { id: "expertise", label: "Expertise" },
   { id: "experience", label: "Experience" },
   { id: "credentials", label: "Credentials" },
 ] as const;
 
 export const stats = [
-  { value: 93.5, decimals: 1, suffix: "%", label: "Alert triage automated" },
-  { value: flagshipProjects.length + archiveProjects.length, decimals: 0, suffix: "", label: "Systems shipped" },
-  { value: certifications.length, decimals: 0, suffix: "", label: "Certifications" },
-  { value: 3, decimals: 0, suffix: "rd", label: "AWS GenAI Hackathon" },
+  { value: 93.5, decimals: 1, suffix: "%", label: "of AML alert triage automated" },
+  { value: featuredProjects.filter((p) => p.liveUrl).length, decimals: 0, suffix: "", label: "products in production" },
+  { value: certifications.length, decimals: 0, suffix: "", label: "professional certifications" },
+  { value: 3, decimals: 0, suffix: "rd", label: "place, AWS GenAI Hackathon" },
 ] as const;

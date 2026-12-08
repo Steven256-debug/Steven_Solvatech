@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
-  AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
@@ -13,28 +12,20 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDownRight, Check, Copy, MapPin } from "lucide-react";
-import { rotatingRoles, site, stats } from "@/content/site";
+import { ArrowDown, Check, Copy, Download, MapPin } from "lucide-react";
+import { site, stats } from "@/content/site";
 import { useZonedTime } from "@/lib/hooks";
 import { scrollToId } from "@/lib/utils";
 import { useUI } from "@/components/providers/UIProvider";
-import { CountUp, EASE_OUT, Magnetic, SplitWords } from "@/components/ui/motion";
+import { CountUp, SplitWords } from "@/components/ui/motion";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 
 // Canvas is purely decorative: keep it out of the server bundle and initial JS parse.
 const PointCloud = dynamic(() => import("./PointCloud"), { ssr: false });
 
 export default function Hero() {
-  const { openContact } = useUI();
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [roleIndex, setRoleIndex] = useState(0);
-
-  useEffect(() => {
-    if (reduce) return;
-    const id = setInterval(() => setRoleIndex((i) => (i + 1) % rotatingRoles.length), 2800);
-    return () => clearInterval(id);
-  }, [reduce]);
 
   // Content drifts up and fades as the hero leaves the viewport.
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
@@ -48,76 +39,50 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-16 sm:pt-32 overflow-hidden"
     >
-      <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
       <PointCloud />
-      <div className="glow-orb w-[520px] h-[520px] -left-40 -top-40 opacity-50" aria-hidden="true" />
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-7">
-            <div
-              className="rise inline-flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 max-w-full rounded-full glass text-xs mb-8"
-            >
-              <span className="relative flex h-5 items-center gap-1.5 px-2 rounded-full bg-[var(--color-accent)]/12 text-[var(--color-accent)] font-medium whitespace-nowrap shrink-0">
-                <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-75 motion-safe:animate-ping" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-                </span>
-                Open to work
+            <p className="rise inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs text-[var(--color-ink-2)] mb-8">
+              <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-success)] opacity-70 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--color-success)]" />
               </span>
-              <span className="text-[var(--color-muted)]">in</span>
-              <span className="relative inline-grid overflow-hidden h-4 min-w-[9.5rem] sm:min-w-[11rem] text-[var(--color-ink)]" aria-live="off">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={roleIndex}
-                    initial={{ y: "100%", opacity: 0 }}
-                    animate={{ y: "0%", opacity: 1 }}
-                    exit={{ y: "-100%", opacity: 0 }}
-                    transition={{ duration: 0.45, ease: EASE_OUT }}
-                    className="col-start-1 row-start-1 leading-4 whitespace-nowrap"
-                  >
-                    {rotatingRoles[roleIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-            </div>
+              Available for full-time roles
+            </p>
 
             <h1
               id="hero-title"
-              className="text-[clamp(2.9rem,8vw,6.5rem)] font-light tracking-[-0.045em] leading-[0.95] text-[var(--color-ink)] mb-7 max-w-none"
+              className="text-[clamp(2.75rem,7vw,5.75rem)] font-light tracking-[-0.045em] leading-[0.98] text-[var(--color-ink)] mb-7 max-w-none"
             >
-              <SplitWords text="Build with intelligence." highlight="intelligence" delay={0.1} />
+              <SplitWords text={site.name} delay={0.1} />
             </h1>
 
             <p
               style={{ "--d": "0.45s" } as React.CSSProperties}
-              className="rise text-lg sm:text-xl text-[var(--color-ink-2)] font-light leading-relaxed max-w-[44ch] mb-10"
+              className="rise text-lg sm:text-2xl text-[var(--color-ink-2)] font-light leading-snug max-w-[34ch] mb-10"
             >
-              I&apos;m <span className="text-[var(--color-ink)]">Steven</span>, a full-stack engineer shipping{" "}
-              <span className="text-[var(--color-ink)]">applied AI</span>,{" "}
-              <span className="text-[var(--color-ink)]">AWS cloud systems</span>, and{" "}
-              <span className="text-[var(--color-ink)]">secure-by-design</span> software for fintech and beyond.
+              Full-stack engineer in Accra building <span className="text-accent-sheen">AI and cloud systems</span> for financial
+              services.
             </p>
 
             <div style={{ "--d": "0.55s" } as React.CSSProperties} className="rise flex flex-wrap items-center gap-3 mb-14">
-              <Magnetic>
-                <a
-                  href="#work"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToId("work", Boolean(reduce));
-                  }}
-                  className="btn-pill !min-h-[52px] !px-7 group"
-                >
-                  View selected work
-                  <ArrowDownRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-[-45deg]" aria-hidden="true" />
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <button type="button" onClick={openContact} className="btn-pill-line !min-h-[52px] !px-7">
-                  Start a conversation
-                </button>
-              </Magnetic>
+              <a
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("work", Boolean(reduce));
+                }}
+                className="btn-pill !min-h-[52px] !px-7 group"
+              >
+                View selected work
+                <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+              </a>
+              <a href={site.resume} target="_blank" rel="noopener noreferrer" className="btn-pill-line !min-h-[52px] !px-7">
+                <Download className="w-4 h-4" aria-hidden="true" />
+                Download résumé
+              </a>
             </div>
 
             <dl
@@ -125,8 +90,8 @@ export default function Hero() {
               className="rise grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-6 pt-8 border-t border-[var(--color-rule)] max-w-2xl"
             >
               {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse">
-                  <dt className="text-xs text-[var(--color-muted)] mt-1.5">{s.label}</dt>
+                <div key={s.label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-xs text-[var(--color-muted)] mt-1.5 leading-snug">{s.label}</dt>
                   <dd className="text-3xl sm:text-4xl font-light text-[var(--color-ink)] num tracking-tight">
                     <CountUp value={s.value} decimals={s.decimals} />
                     {s.suffix && <span className="u">{s.suffix}</span>}
@@ -137,34 +102,16 @@ export default function Hero() {
           </div>
 
           <div style={{ "--d": "0.35s" } as React.CSSProperties} className="rise lg:col-span-5 lg:pl-6">
-            <DossierCard />
+            <ProfileCard />
           </div>
         </div>
       </motion.div>
-
-      <motion.a
-        href="#work"
-        onClick={(e) => {
-          e.preventDefault();
-          scrollToId("work", Boolean(reduce));
-        }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="hidden [@media(min-width:768px)_and_(min-height:1000px)]:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex-col items-center gap-2 text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
-        aria-label="Scroll to selected work"
-      >
-        <span className="eyebrow !text-[10px]">Scroll</span>
-        <span className="relative h-10 w-px bg-[var(--color-rule-2)] overflow-hidden">
-          <span className="absolute inset-x-0 top-0 h-1/2 bg-[var(--color-accent)] motion-safe:animate-[scrollcue_1.8s_ease-in-out_infinite]" />
-        </span>
-      </motion.a>
     </section>
   );
 }
 
-/** Identity card with a gentle 3D tilt and glare that follow the pointer. */
-function DossierCard() {
+/** Profile card with a gentle 3D tilt and glare that follow the pointer. */
+function ProfileCard() {
   const { copyEmail, emailCopied } = useUI();
   const reduce = useReducedMotion();
   const time = useZonedTime(site.timeZone);
@@ -182,8 +129,8 @@ function DossierCard() {
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
-    ry.set((px - 0.5) * 10);
-    rx.set((0.5 - py) * 10);
+    ry.set((px - 0.5) * 6);
+    rx.set((0.5 - py) * 6);
     gx.set(px * 100);
     gy.set(py * 100);
   };
@@ -198,12 +145,12 @@ function DossierCard() {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-        className="ticks relative rounded-[24px] glass-strong p-5 sm:p-6"
+        className="relative rounded-[24px] glass-strong p-5 sm:p-6"
       >
-        <motion.div className="absolute inset-0 rounded-[20px] pointer-events-none" style={{ background: glare }} aria-hidden="true" />
+        <motion.div className="absolute inset-0 rounded-[24px] pointer-events-none" style={{ background: glare }} aria-hidden="true" />
 
         <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--color-rule)]">
-          <span className="eyebrow">Engineer dossier</span>
+          <span className="eyebrow">Profile</span>
           <span className="mono text-[11px] text-[var(--color-muted)] flex items-center gap-1.5">
             <MapPin className="w-3 h-3 text-[var(--color-accent)]" aria-hidden="true" />
             Accra{time ? ` · ${time} GMT` : ""}
@@ -218,17 +165,16 @@ function DossierCard() {
             </div>
           </div>
           <div className="min-w-0">
-            <p className="text-lg font-normal text-[var(--color-ink)] leading-tight">{site.name}</p>
-            <p className="text-xs text-[var(--color-muted)] mt-1">BSc Information Technology</p>
-            <p className="text-xs text-[var(--color-accent)] mt-0.5">AWS & Google certified</p>
+            <p className="text-lg font-normal text-[var(--color-ink)] leading-tight">Full-stack engineer</p>
+            <p className="text-sm text-[var(--color-muted)] mt-1">Applied AI · Cloud · Security</p>
           </div>
         </div>
 
         <ul className="space-y-2.5 mb-6 text-sm">
           {[
-            ["Focus", "Agentic RAG · Cloud security"],
-            ["Stack", "TypeScript · Python · AWS"],
-            ["Domain", "FinTech · RegTech · HealthTech"],
+            ["Focus", "Agentic RAG, cloud security"],
+            ["Stack", "TypeScript, Python, AWS"],
+            ["Credentials", "BSc IT, AWS & Google certified"],
           ].map(([k, v]) => (
             <li key={k} className="flex items-baseline justify-between gap-4">
               <span className="mono text-[11px] text-[var(--color-muted)] uppercase tracking-wider">{k}</span>

@@ -21,10 +21,8 @@ export default function Experience() {
       <div className="container">
         <SectionHeading
           id="experience"
-          index="03"
-          label="Experience"
-          title="Where the work happened."
-          lead="Research in knowledge retrieval, defensive security analysis, and keeping a bank's infrastructure running."
+          title="Experience"
+          lead="Research in knowledge retrieval, security analysis and keeping a rural bank's infrastructure running."
         />
 
         <ol ref={listRef} className="relative">

@@ -13,16 +13,13 @@ export default function Credentials() {
       <div className="container">
         <SectionHeading
           id="credentials"
-          index="04"
-          label="Credentials"
-          title="Verified, not just claimed."
-          lead="Credentials from Amazon Web Services, Google, Cisco, and The University of Tokyo, on top of a degree in IT."
+          title="Credentials"
+          lead="A degree in information technology and certifications from Amazon Web Services, Google, Cisco and The University of Tokyo."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <Reveal className="lg:row-span-2">
-            <Spotlight className="ticks h-full p-7 sm:p-8 border border-[var(--color-rule)] flex flex-col overflow-hidden">
-              <div className="glow-orb w-64 h-64 -right-20 -top-20 opacity-60" aria-hidden="true" />
+            <Spotlight className="h-full p-7 sm:p-8 border border-[var(--color-rule)] flex flex-col overflow-hidden">
               <div className="relative w-12 h-12 rounded-[12px] bg-[var(--color-accent)] text-[var(--color-accent-ink)] grid place-items-center mb-10">
                 <GraduationCap className="w-6 h-6" aria-hidden="true" />
               </div>
@@ -50,7 +47,7 @@ export default function Credentials() {
                     />
                   </div>
                   <h3 className="text-base sm:text-lg font-light text-[var(--color-ink)] leading-snug mb-5">{c.name}</h3>
-                  <p className="mt-auto mono text-[11px] text-[var(--color-muted)]">{c.date}</p>
+                  <p className="mt-auto mono text-[11px] text-[var(--color-muted)]">{c.date ?? c.detail}</p>
                 </Spotlight>
               </Reveal>
             ))}

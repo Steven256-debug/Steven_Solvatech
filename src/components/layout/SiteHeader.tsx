@@ -131,7 +131,7 @@ export default function SiteHeader() {
                 Résumé
               </a>
               <button type="button" onClick={openContact} className="btn-pill !min-h-[36px] !px-4 !text-xs hidden sm:inline-flex">
-                Let&apos;s talk
+                Contact
               </button>
               <button
                 type="button"
@@ -201,7 +201,7 @@ export default function SiteHeader() {
                   className="btn-pill w-full !text-xs"
                 >
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                  Let&apos;s talk
+                  Contact
                 </button>
               </div>
             </motion.nav>

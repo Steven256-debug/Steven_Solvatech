@@ -18,7 +18,8 @@ Requires Node.js 20.9 or newer. Copy `.env.example` to `.env.local` to override 
 
 ```
 src/
-  content/site.ts          All copy and data (projects, experience, credentials). Edit content here.
+  content/site.ts          All copy and data. featuredProjects (screenshot cards + case studies),
+                           otherProjects (list), experience, credentials. Edit content here.
   lib/
     contact.ts             Contact form contract + validation shared by client and server
     rate-limit.ts          In-memory fixed-window limiter for the API route
@@ -27,8 +28,10 @@ src/
   components/
     providers/UIProvider   Opens the contact modal / command palette from anywhere; copy-email state
     layout/                Floating header with active-section indicator + scroll progress, footer
-    sections/              Hero, PointCloud (canvas), TechMarquee, Work, Capabilities, Experience, Credentials, Contact
-    ui/                    Reveal, SplitWords, CountUp, Spotlight, Magnetic, SectionHeading, brand icons
+    sections/              Hero, PointCloud (canvas), Work, Capabilities (Expertise), Experience, Credentials, Contact
+    ui/                    Reveal, SplitWords, CountUp, Spotlight, BrowserFrame, SectionHeading, brand icons
+    ProjectSheet.tsx       Case-study sheet: screenshot morphs out of the card (shared layoutId),
+                           arrow keys move between projects, shareable via /#work/<slug>
     ContactModal.tsx       Accessible form with inline validation, honeypot, and timing trap
     CommandPalette.tsx     Ctrl/Cmd + K navigation
   app/

@@ -22,7 +22,6 @@
   --shadow-c: rgba(0, 0, 0, 0.72);
   --sheen-hi: oklch(98% 0.06 126);
   --backdrop: oklch(8% 0.01 235 / 0.76);
-  --grain-o: 0.045;
   --glass-bg: color-mix(in oklab, var(--color-paper-2) 82%, transparent);
   --glass-bg-strong: color-mix(in oklab, var(--color-paper-2) 94%, transparent);
   --glass-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0));
@@ -35,6 +34,7 @@
   --aurora-o: 0.55;
   --media-shade: rgba(0, 0, 0, 0.25);
   --cover-tint: none;
+  --frame-bg: oklch(19% 0.014 235); --frame-bar: oklch(22% 0.015 235); --frame-border: oklch(30% 0.015 235); --frame-url: oklch(16% 0.012 235); --frame-dot: oklch(36% 0.012 235);
   --aurora-1: rgba(120, 180, 40, 0.16); --aurora-2: rgba(30, 110, 140, 0.2); --aurora-3: rgba(70, 60, 160, 0.2); --aurora-4: rgba(20, 120, 90, 0.14); --aurora-5: rgba(150, 190, 60, 0.1);
   --cursor-light: rgba(214, 255, 92, 0.06);
   --tracking-display: -0.035em; --display-weight: 300;
@@ -58,7 +58,6 @@
   --shadow-c: rgba(30, 40, 30, 0.16);
   --sheen-hi: oklch(78% 0.17 128);
   --backdrop: oklch(94% 0.01 240 / 0.42);
-  --grain-o: 0.03;
   --glass-bg: rgba(255, 255, 255, 0.52);
   --glass-bg-strong: rgba(255, 255, 255, 0.74);
   --glass-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0.04) 100%);
@@ -70,6 +69,7 @@
   --spot-color: rgba(255, 255, 255, 0.7);
   --aurora-o: 1;
   --media-shade: rgba(255, 255, 255, 0);
+  --frame-bg: rgba(255, 255, 255, 0.9); --frame-bar: rgba(246, 246, 243, 0.92); --frame-border: rgba(20, 30, 50, 0.09); --frame-url: rgba(20, 30, 50, 0.05); --frame-dot: rgba(20, 30, 50, 0.16);
   --cover-tint: linear-gradient(135deg, rgba(196, 238, 160, 0.75) 0%, rgba(176, 216, 255, 0.7) 52%, rgba(230, 212, 255, 0.7) 100%);
   --aurora-1: rgba(178, 236, 120, 0.55); --aurora-2: rgba(125, 196, 255, 0.55); --aurora-3: rgba(255, 196, 150, 0.5); --aurora-4: rgba(200, 175, 255, 0.45); --aurora-5: rgba(120, 230, 200, 0.42);
   --cursor-light: rgba(255, 252, 235, 0.75);

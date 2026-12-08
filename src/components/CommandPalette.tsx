@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Briefcase, Copy, CornerDownLeft, Download, FolderGit2, Layers, Award, Moon, Search, Send, Sparkles, Sun } from "lucide-react";
-import { flagshipProjects, site } from "@/content/site";
+import { featuredProjects, site } from "@/content/site";
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/ui/BrandIcons";
 import { useDialog } from "@/lib/hooks";
 import { copyText, cn, scrollToId } from "@/lib/utils";
@@ -24,7 +24,7 @@ export default function CommandPalette({ isOpen, onClose }: { isOpen: boolean; o
 }
 
 function PaletteBody({ onClose }: { onClose: () => void }) {
-  const { openContact, theme, toggleTheme } = useUI();
+  const { openContact, openProject, theme, toggleTheme } = useUI();
   const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -52,7 +52,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
     };
     return [
       { id: "work", label: "Selected work", group: "Navigate", icon: Layers, run: go("work") },
-      { id: "capabilities", label: "Capabilities", group: "Navigate", icon: Sparkles, keywords: "skills stack", run: go("capabilities") },
+      { id: "expertise", label: "Expertise", group: "Navigate", icon: Sparkles, keywords: "skills stack capabilities", run: go("expertise") },
       { id: "experience", label: "Experience", group: "Navigate", icon: Briefcase, keywords: "jobs timeline", run: go("experience") },
       {
         id: "credentials",
@@ -62,13 +62,13 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         keywords: "certifications education degree",
         run: go("credentials"),
       },
-      ...flagshipProjects.map<Command>((p) => ({
-        id: `p-${p.id}`,
-        label: p.name,
+      ...featuredProjects.map<Command>((p) => ({
+        id: `p-${p.slug}`,
+        label: `${p.name} case study`,
         group: "Projects",
         icon: FolderGit2,
-        keywords: p.tags.join(" "),
-        run: open(p.repo),
+        keywords: `${p.kind} ${p.tags.join(" ")}`,
+        run: () => openProject(p.slug),
       })),
       {
         id: "theme",
@@ -100,7 +100,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       { id: "github", label: "GitHub", group: "Elsewhere", icon: Github, run: open(site.socials.github) },
       { id: "linkedin", label: "LinkedIn", group: "Elsewhere", icon: Linkedin, run: open(site.socials.linkedin) },
     ];
-  }, [onClose, openContact, reduce, theme, toggleTheme]);
+  }, [onClose, openContact, openProject, reduce, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

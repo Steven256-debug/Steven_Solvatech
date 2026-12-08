@@ -27,6 +27,10 @@ interface UIContextValue {
   theme: Theme;
   toggleTheme: () => void;
   themeAnimating: boolean;
+  /** Slug of the project whose case study is open, if any. */
+  projectSlug: string | null;
+  openProject: (slug: string) => void;
+  closeProject: () => void;
 }
 
 const UIContext = createContext<UIContextValue | null>(null);
@@ -43,6 +47,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const [emailCopied, setEmailCopied] = useState(false);
   const [sky, setSky] = useState<{ direction: "rise" | "set"; key: number } | null>(null);
   const [themeAnnouncement, setThemeAnnouncement] = useState("");
+  const [projectSlug, setProjectSlug] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skyTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -56,6 +61,11 @@ export function UIProvider({ children }: { children: ReactNode }) {
   const closeContact = useCallback(() => setContactOpen(false), []);
   const openPalette = useCallback(() => setPaletteOpen(true), []);
   const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const openProject = useCallback((slug: string) => {
+    setPaletteOpen(false);
+    setProjectSlug(slug);
+  }, []);
+  const closeProject = useCallback(() => setProjectSlug(null), []);
 
   const copyEmail = useCallback(async () => {
     const ok = await copyText(site.email);
@@ -118,8 +128,19 @@ export function UIProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ openContact, openPalette, copyEmail, emailCopied, theme, toggleTheme, themeAnimating: sky !== null }),
-    [openContact, openPalette, copyEmail, emailCopied, theme, toggleTheme, sky]
+    () => ({
+      openContact,
+      openPalette,
+      copyEmail,
+      emailCopied,
+      theme,
+      toggleTheme,
+      themeAnimating: sky !== null,
+      projectSlug,
+      openProject,
+      closeProject,
+    }),
+    [openContact, openPalette, copyEmail, emailCopied, theme, toggleTheme, sky, projectSlug, openProject, closeProject]
   );
 
   return (
