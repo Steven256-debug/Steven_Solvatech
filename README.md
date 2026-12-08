@@ -69,6 +69,15 @@ by URL, so reusing a name can keep serving the old picture.
 - **JSON-LD** is serialized with `<` escaped to prevent script-tag breakout.
 - **CI** runs `npm audit` (production deps), lint, type check, and build on Node 22.
 
+## Light and dark themes
+
+The toggle in the header (or "Switch to light/dark mode" in the Ctrl/Cmd + K menu) plays a full-screen
+**sunrise over Accra** into light mode and a **sunset** into dark mode (`src/components/SkyTransition.tsx`,
+`src/app/sky.css`). The theme swaps underneath while the sky covers the page. The choice is saved in
+`localStorage`; first-time visitors get their OS preference, applied by a tiny inline script before paint
+so there is no flash. Light-mode colours live in `src/app/tokens.css` under `:root[data-theme="light"]`.
+Reduced-motion users get an instant switch.
+
 ## Accessibility & motion
 
 Skip link, landmark structure, visible focus rings, focus-trapped dialogs that restore focus, ARIA tabs and

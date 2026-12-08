@@ -19,9 +19,30 @@
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
   --shadow-card: none;
   --mask-solid: #000000;
+  --shadow-c: rgba(0, 0, 0, 0.72);
+  --sheen-hi: oklch(98% 0.06 126);
+  --backdrop: oklch(8% 0.01 235 / 0.76);
+  --grain-o: 0.045;
   --tracking-display: -0.035em; --display-weight: 300;
 }
 /* Responsive token overrides must live here (unlayered): base.css is imported into a cascade
    layer, and unlayered :root values above would otherwise always win. */
 @media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 88px; --section-gap: 104px; --section-gap-l: 120px; } }
 @media (max-width: 40rem) { :root { --gutter: 20px; --section-gap-s: 72px; --section-gap: 88px; --section-gap-l: 96px; --gap-columns: 16px; } }
+
+/* ─── Light theme ("daylight") ─────────────────────────────────────────────
+   Warm paper whites with a deep green accent: the dark theme's lime would fail
+   contrast on white, so the accent darkens while keeping the same hue family. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-paper: oklch(98.6% 0.006 95); --color-paper-2: oklch(96.4% 0.008 95); --color-paper-3: oklch(93.2% 0.011 95);
+  --color-ink: oklch(21% 0.02 240); --color-ink-2: oklch(35% 0.022 240); --color-muted: oklch(49% 0.02 240);
+  --color-rule: oklch(89.5% 0.01 95); --color-rule-2: oklch(83% 0.012 95);
+  --color-accent: oklch(52% 0.16 136); --color-accent-hi: oklch(47% 0.16 136); --color-accent-ink: oklch(99% 0.01 120); --color-focus: oklch(52% 0.16 136);
+  --color-error: oklch(53% 0.2 27); --color-success: oklch(52% 0.14 150);
+  --color-slot: oklch(93.2% 0.011 95);
+  --shadow-c: rgba(30, 40, 30, 0.16);
+  --sheen-hi: oklch(78% 0.17 128);
+  --backdrop: oklch(30% 0.02 240 / 0.38);
+  --grain-o: 0.03;
+}

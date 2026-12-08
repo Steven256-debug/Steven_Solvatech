@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geologica, JetBrains_Mono } from "next/font/google";
 import { site } from "@/content/site";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 // Self-hosted at build time: no runtime requests to Google, no layout shift.
@@ -18,8 +19,11 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0f13",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f13" },
+    { media: "(prefers-color-scheme: light)", color: "#f9f8f3" },
+  ],
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,7 +72,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geologica.variable} ${jetbrains.variable} dark`} data-scroll-behavior="smooth">
+    // data-theme is finalised by the inline script before paint, so the attribute may differ from SSR.
+    <html lang="en" className={`${geologica.variable} ${jetbrains.variable}`} data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

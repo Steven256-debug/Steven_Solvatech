@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./sky.css";
 @import "./base.css" layer(base);
 @import "tailwindcss";
 
@@ -28,7 +29,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-toast);
-  opacity: 0.045;
+  opacity: var(--grain-o);
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -141,7 +142,7 @@
     100deg,
     var(--color-accent) 0%,
     var(--color-accent) 40%,
-    oklch(98% 0.06 126) 50%,
+    var(--sheen-hi) 50%,
     var(--color-accent) 60%,
     var(--color-accent) 100%
   );

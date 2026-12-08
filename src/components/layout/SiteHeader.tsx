@@ -7,6 +7,7 @@ import { navLinks, site } from "@/content/site";
 import { useActiveSection } from "@/lib/hooks";
 import { cn, scrollToId } from "@/lib/utils";
 import { useUI } from "@/components/providers/UIProvider";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV_IDS = navLinks.map((l) => l.id);
 const noopSubscribe = () => () => {};
@@ -60,7 +61,7 @@ export default function SiteHeader() {
           className={cn(
             "mx-auto max-w-[1200px] rounded-full border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500",
             scrolled || menuOpen
-              ? "bg-[var(--color-paper)]/70 border-[var(--color-rule-2)] backdrop-blur-xl shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)]"
+              ? "bg-[var(--color-paper)]/70 border-[var(--color-rule-2)] backdrop-blur-xl shadow-[0_10px_40px_-12px_var(--shadow-c)]"
               : "bg-transparent border-transparent"
           )}
         >
@@ -109,6 +110,7 @@ export default function SiteHeader() {
             </nav>
 
             <div className="flex items-center gap-1.5">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={openPalette}
@@ -164,7 +166,7 @@ export default function SiteHeader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-[24px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/90 backdrop-blur-xl p-3 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.7)]"
+              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-[24px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/90 backdrop-blur-xl p-3 shadow-[0_20px_60px_-12px_var(--shadow-c)]"
             >
               <ul className="flex flex-col">
                 {navLinks.map((link, i) => (

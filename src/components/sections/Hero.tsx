@@ -198,7 +198,7 @@ function DossierCard() {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-        className="ticks relative rounded-[20px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/80 backdrop-blur-xl p-5 sm:p-6 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]"
+        className="ticks relative rounded-[20px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/80 backdrop-blur-xl p-5 sm:p-6 shadow-[0_40px_100px_-30px_var(--shadow-c)]"
       >
         <motion.div className="absolute inset-0 rounded-[20px] pointer-events-none" style={{ background: glare }} aria-hidden="true" />
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Briefcase, Copy, CornerDownLeft, Download, FolderGit2, Layers, Award, Search, Send, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, Copy, CornerDownLeft, Download, FolderGit2, Layers, Award, Moon, Search, Send, Sparkles, Sun } from "lucide-react";
 import { flagshipProjects, site } from "@/content/site";
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/ui/BrandIcons";
 import { useDialog } from "@/lib/hooks";
@@ -24,7 +24,7 @@ export default function CommandPalette({ isOpen, onClose }: { isOpen: boolean; o
 }
 
 function PaletteBody({ onClose }: { onClose: () => void }) {
-  const { openContact } = useUI();
+  const { openContact, theme, toggleTheme } = useUI();
   const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -70,6 +70,17 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         keywords: p.tags.join(" "),
         run: open(p.repo),
       })),
+      {
+        id: "theme",
+        label: theme === "dark" ? "Switch to light mode (sunrise)" : "Switch to dark mode (sunset)",
+        group: "Actions",
+        icon: theme === "dark" ? Sun : Moon,
+        keywords: "theme light dark mode appearance sun moon",
+        run: () => {
+          onClose();
+          setTimeout(toggleTheme, 120);
+        },
+      },
       { id: "contact", label: "Send a message", group: "Actions", icon: Send, keywords: "email hire contact", run: openContact },
       {
         id: "copy",
@@ -89,7 +100,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
       { id: "github", label: "GitHub", group: "Elsewhere", icon: Github, run: open(site.socials.github) },
       { id: "linkedin", label: "LinkedIn", group: "Elsewhere", icon: Linkedin, run: open(site.socials.linkedin) },
     ];
-  }, [onClose, openContact, reduce]);
+  }, [onClose, openContact, reduce, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,7 +134,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
-        className="absolute inset-0 bg-[oklch(8%_0.01_235/0.7)] backdrop-blur-sm"
+        className="absolute inset-0 bg-[var(--backdrop)] backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -136,7 +147,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
         transition={{ type: "spring", stiffness: 500, damping: 36 }}
-        className="relative w-full max-w-lg rounded-[16px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/95 backdrop-blur-xl shadow-[0_40px_120px_-20px_rgba(0,0,0,0.85)] overflow-hidden"
+        className="relative w-full max-w-lg rounded-[16px] border border-[var(--color-rule-2)] bg-[var(--color-paper-2)]/95 backdrop-blur-xl shadow-[0_40px_120px_-20px_var(--shadow-c)] overflow-hidden"
       >
         <div className="flex items-center gap-3 px-4 border-b border-[var(--color-rule)]">
           <Search className="w-4 h-4 text-[var(--color-muted)] shrink-0" aria-hidden="true" />

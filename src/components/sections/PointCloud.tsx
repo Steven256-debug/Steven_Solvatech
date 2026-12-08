@@ -75,7 +75,14 @@ export default function PointCloud() {
       my = e.clientY - r.top;
     };
 
+    // Palette per theme: lime on night, deep green on daylight.
+    const PALETTES = {
+      dark: { hi: "214, 255, 92", mid: "180, 196, 216", lo: "96, 114, 140", glow: 0.09 },
+      light: { hi: "74, 138, 24", mid: "88, 104, 124", lo: "140, 152, 168", glow: 0.1 },
+    } as const;
+
     function draw() {
+      const pal = PALETTES[document.documentElement.dataset.theme === "light" ? "light" : "dark"];
       ctx!.clearRect(0, 0, w, h);
       cx += (tx - cx) * 0.05;
       cy += (ty - cy) * 0.05;
@@ -89,8 +96,8 @@ export default function PointCloud() {
       const gx = ox + Math.cos(sweep) * sr;
       const gy = oy + Math.sin(sweep) * sr * 0.35;
       const grad = ctx!.createRadialGradient(gx, gy, 0, gx, gy, sr * 0.9);
-      grad.addColorStop(0, "rgba(214, 255, 92, 0.09)");
-      grad.addColorStop(1, "rgba(214, 255, 92, 0)");
+      grad.addColorStop(0, `rgba(${pal.hi}, ${pal.glow})`);
+      grad.addColorStop(1, `rgba(${pal.hi}, 0)`);
       ctx!.fillStyle = grad;
       ctx!.fillRect(0, 0, w, h);
 
@@ -124,14 +131,14 @@ export default function PointCloud() {
         const boost = Math.max(beam, near);
 
         if (pi[i] > 0.78 || boost > 0.35) {
-          ctx!.fillStyle = `rgba(214, 255, 92, ${Math.min(1, alpha * (0.85 + boost))})`;
+          ctx!.fillStyle = `rgba(${pal.hi}, ${Math.min(1, alpha * (0.85 + boost))})`;
           const sz = 2.4 + boost * 1.4;
           ctx!.fillRect(sx[i] - sz / 2, sy[i] - sz / 2, sz, sz);
         } else if (pi[i] > 0.42) {
-          ctx!.fillStyle = `rgba(180, 196, 216, ${alpha * 0.7})`;
+          ctx!.fillStyle = `rgba(${pal.mid}, ${alpha * 0.7})`;
           ctx!.fillRect(sx[i] - 1, sy[i] - 1, 2, 2);
         } else {
-          ctx!.fillStyle = `rgba(96, 114, 140, ${alpha * 0.45})`;
+          ctx!.fillStyle = `rgba(${pal.lo}, ${alpha * 0.45})`;
           ctx!.fillRect(sx[i] - 0.75, sy[i] - 0.75, 1.5, 1.5);
         }
       }
@@ -173,10 +180,16 @@ export default function PointCloud() {
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pointermove", onPointer, { passive: true });
 
+    const themeObserver = new MutationObserver(() => {
+      if (!running) draw();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     return () => {
       stop();
       ro.disconnect();
       io.disconnect();
+      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onPointer);
     };

@@ -61,7 +61,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
   const isLive = Boolean(p.liveUrl);
 
   return (
-    <article className="group relative h-full flex flex-col rounded-[20px] border border-[var(--color-rule)] bg-[var(--color-paper-2)] overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-[color-mix(in_oklab,var(--color-accent)_45%,var(--color-rule))] hover:shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9),0_0_0_1px_color-mix(in_oklab,var(--color-accent)_14%,transparent)] focus-within:border-[var(--color-accent)]">
+    <article className="group relative h-full flex flex-col rounded-[20px] border border-[var(--color-rule)] bg-[var(--color-paper-2)] overflow-hidden transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1.5 hover:border-[color-mix(in_oklab,var(--color-accent)_45%,var(--color-rule))] hover:shadow-[0_30px_70px_-30px_var(--shadow-c),0_0_0_1px_color-mix(in_oklab,var(--color-accent)_14%,transparent)] focus-within:border-[var(--color-accent)]">
       {/* Media */}
       <div className="p-2.5 pb-0">
         <div className={cn("relative overflow-hidden rounded-[14px] bg-[var(--color-paper-3)]", compact ? "aspect-[16/9]" : "aspect-[16/9] md:aspect-[9/4]")}>
@@ -81,7 +81,7 @@ function ProjectCard({ project: p, priority = false, compact = false }: { projec
 
           {/* Arrow badge */}
           <span
-            className="absolute top-3 right-3 grid place-items-center w-11 h-11 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[0_8px_24px_-6px_rgba(0,0,0,0.6)] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-12"
+            className="absolute top-3 right-3 grid place-items-center w-11 h-11 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] shadow-[0_8px_24px_-6px_var(--shadow-c)] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-12"
             aria-hidden="true"
           >
             <ArrowUpRight className="w-5 h-5" />
@@ -260,7 +260,7 @@ function GeneratedCover({ project: p }: { project: Project }) {
       {/* Orbit rings */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full border border-[var(--color-rule-2)] opacity-70 transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-[var(--color-rule)] opacity-60 transition-transform duration-[1800ms] ease-out group-hover:scale-105" />
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-20 h-20 rounded-[22px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/70 backdrop-blur-md shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-out group-hover:-translate-y-[54%] group-hover:rotate-[-4deg]">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-20 h-20 rounded-[22px] border border-[var(--color-rule-2)] bg-[var(--color-paper)]/70 backdrop-blur-md shadow-[0_20px_50px_-15px_var(--shadow-c)] transition-transform duration-500 ease-out group-hover:-translate-y-[54%] group-hover:rotate-[-4deg]">
         <Icon className="w-9 h-9 text-[var(--color-accent)]" />
       </div>
       <span className="absolute left-4 top-4 eyebrow !text-[10px]">
