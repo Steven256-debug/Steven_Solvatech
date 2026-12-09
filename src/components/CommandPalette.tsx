@@ -147,7 +147,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
         animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
         transition={{ type: "spring", stiffness: 500, damping: 36 }}
-        className="relative w-full max-w-lg rounded-[22px] glass-strong overflow-hidden"
+        className="relative w-full max-w-lg rounded-3xl glass-strong elev-5 overflow-hidden"
       >
         <div className="flex items-center gap-3 px-4 border-b border-[var(--color-rule)]">
           <Search className="w-4 h-4 text-[var(--color-muted)] shrink-0" aria-hidden="true" />
@@ -182,7 +182,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
             const selected = i === active;
             return (
               <li key={c.id} role="presentation">
-                {showGroup && <div className="eyebrow px-3 pt-3 pb-1.5 !text-[10px]">{c.group}</div>}
+                {showGroup && <div className="eyebrow px-3 pt-3 pb-1.5 !text-xs">{c.group}</div>}
                 <div
                   id={`${uid}-${c.id}`}
                   role="option"
@@ -191,14 +191,14 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
                   onMouseMove={() => setActive(i)}
                   onClick={() => c.run()}
                   className={cn(
-                    "relative flex items-center gap-3 px-3 py-2.5 rounded-[10px] text-sm cursor-pointer transition-colors",
+                    "relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm cursor-pointer transition-colors",
                     selected ? "text-[var(--color-ink)]" : "text-[var(--color-ink-2)]",
                   )}
                 >
                   {selected && (
                     <motion.span
                       layoutId={`${uid}-hl`}
-                      className="absolute inset-0 rounded-[10px] glass"
+                      className="absolute inset-0 rounded-xl glass"
                       transition={{ type: "spring", stiffness: 600, damping: 40 }}
                       aria-hidden="true"
                     />
@@ -214,7 +214,7 @@ function PaletteBody({ onClose }: { onClose: () => void }) {
           })}
         </ul>
 
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--color-rule)] text-[11px] text-[var(--color-muted)]">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-[var(--color-rule)] text-xs text-[var(--color-muted)]">
           <span className="flex items-center gap-1.5">
             <kbd>↑</kbd>
             <kbd>↓</kbd> to move{" "}

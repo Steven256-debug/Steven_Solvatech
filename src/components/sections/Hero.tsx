@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type PointerEvent } from "react";
+import { useRef, useSyncExternalStore, type PointerEvent } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import {
@@ -12,7 +12,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowDown, Check, Copy, Download, MapPin } from "lucide-react";
+import { ArrowDown, Award, Check, Code2, Copy, Download, MapPin, Sparkles } from "lucide-react";
 import { site, stats } from "@/content/site";
 import { useZonedTime } from "@/lib/hooks";
 import { scrollToId } from "@/lib/utils";
@@ -23,14 +23,24 @@ import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 // Canvas is purely decorative: keep it out of the server bundle and initial JS parse.
 const PointCloud = dynamic(() => import("./PointCloud"), { ssr: false });
 
+const DESKTOP = "(min-width: 1024px)";
+function subscribeDesktop(onChange: () => void) {
+  const mq = window.matchMedia(DESKTOP);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
 export default function Hero() {
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Content drifts up and fades as the hero leaves the viewport.
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -80]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0]);
+  // Drift-and-fade parallax only on desktop, where the hero fits one screen. On phones the
+  // hero is taller than the viewport, so any fade would catch content while it's being read.
+  const isDesktop = useSyncExternalStore(subscribeDesktop, () => window.matchMedia(DESKTOP).matches, () => true);
+  const parallax = isDesktop && !reduce;
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["end end", "end start"] });
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, parallax ? -80 : 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, parallax ? 0 : 1]);
 
   return (
     <section
@@ -61,7 +71,7 @@ export default function Hero() {
 
             <p
               style={{ "--d": "0.45s" } as React.CSSProperties}
-              className="rise text-lg sm:text-2xl text-[var(--color-ink-2)] font-light leading-snug max-w-[34ch] mb-10"
+              className="rise text-lg sm:text-2xl text-[var(--color-ink-2)] leading-snug max-w-[34ch] mb-10"
             >
               Full-stack engineer in Accra building <span className="text-accent-sheen">AI and cloud systems</span> for financial
               services.
@@ -145,13 +155,13 @@ function ProfileCard() {
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-        className="relative rounded-[24px] glass-strong p-5 sm:p-6"
+        className="relative rounded-3xl glass-strong p-5 sm:p-6"
       >
-        <motion.div className="absolute inset-0 rounded-[24px] pointer-events-none" style={{ background: glare }} aria-hidden="true" />
+        <motion.div className="absolute inset-0 rounded-3xl pointer-events-none" style={{ background: glare }} aria-hidden="true" />
 
         <div className="flex items-center justify-between pb-4 mb-5 border-b border-[var(--color-rule)]">
           <span className="eyebrow">Profile</span>
-          <span className="mono text-[11px] text-[var(--color-muted)] flex items-center gap-1.5">
+          <span className="mono text-xs text-[var(--color-muted)] flex items-center gap-1.5">
             <MapPin className="w-3 h-3 text-[var(--color-accent)]" aria-hidden="true" />
             Accra{time ? ` · ${time} GMT` : ""}
           </span>
@@ -170,15 +180,15 @@ function ProfileCard() {
           </div>
         </div>
 
-        <ul className="space-y-2.5 mb-6 text-sm">
+        <ul className="space-y-3 mb-6 text-sm text-[var(--color-ink-2)]">
           {[
-            ["Focus", "Agentic RAG, cloud security"],
-            ["Stack", "TypeScript, Python, AWS"],
-            ["Credentials", "BSc IT, AWS & Google certified"],
-          ].map(([k, v]) => (
-            <li key={k} className="flex items-baseline justify-between gap-4">
-              <span className="mono text-[11px] text-[var(--color-muted)] uppercase tracking-wider">{k}</span>
-              <span className="text-[var(--color-ink-2)] text-right">{v}</span>
+            { icon: Sparkles, text: "Agentic RAG and cloud security" },
+            { icon: Code2, text: "TypeScript, Python and AWS" },
+            { icon: Award, text: "BSc IT, AWS and Google certified" },
+          ].map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-center gap-3">
+              <Icon className="w-4 h-4 shrink-0 text-[var(--color-muted)]" aria-hidden="true" />
+              {text}
             </li>
           ))}
         </ul>

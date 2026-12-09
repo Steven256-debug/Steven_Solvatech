@@ -72,14 +72,14 @@ export default function SiteHeader() {
               className="group flex items-center gap-2.5 text-sm font-medium tracking-tight shrink-0"
               aria-label={`${site.name}, back to top`}
             >
-              <span className="relative grid place-items-center w-8 h-8 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] mono text-[11px] font-semibold transition-transform duration-500 group-hover:rotate-[360deg]">
+              <span className="relative grid place-items-center w-8 h-8 rounded-full bg-[var(--color-accent)] text-[var(--color-accent-ink)] mono text-xs font-semibold transition-transform duration-500 group-hover:rotate-[360deg]">
                 {site.initials}
               </span>
               <span className="hidden sm:inline text-[var(--color-ink)]">{site.name}</span>
             </a>
 
             <nav aria-label="Primary" className="hidden md:block">
-              <ul className="flex items-center gap-1 text-[13px]">
+              <ul className="flex items-center gap-1 text-sm">
                 {navLinks.map((link) => {
                   const isActive = active === link.id;
                   return (
@@ -119,18 +119,18 @@ export default function SiteHeader() {
                 aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
               >
                 <Command className="w-3.5 h-3.5" aria-hidden="true" />
-                <kbd className="!text-[10px]">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+                <kbd className="!text-xs">{isMac ? "⌘K" : "Ctrl K"}</kbd>
               </button>
               <a
                 href={site.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-pill-line !min-h-[36px] !px-3.5 !text-xs hidden sm:inline-flex"
+                className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs text-[var(--color-muted)] hover:text-[var(--color-ink)] transition-colors"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 Résumé
               </a>
-              <button type="button" onClick={openContact} className="btn-pill !min-h-[36px] !px-4 !text-xs hidden sm:inline-flex">
+              <button type="button" onClick={openContact} className="btn-pill-line !min-h-[36px] !px-4 !text-xs hidden sm:inline-flex">
                 Contact
               </button>
               <button
@@ -166,7 +166,7 @@ export default function SiteHeader() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-[24px] glass-strong p-3"
+              className="md:hidden mx-auto max-w-[1200px] mt-2 rounded-3xl glass-strong p-3"
             >
               <ul className="flex flex-col">
                 {navLinks.map((link, i) => (
@@ -179,10 +179,10 @@ export default function SiteHeader() {
                     <a
                       href={`#${link.id}`}
                       onClick={(e) => onNav(e, link.id)}
-                      className="flex items-center justify-between px-4 py-3.5 rounded-[14px] text-lg font-light text-[var(--color-ink)] hover:bg-[var(--color-paper-2)] transition-colors"
+                      className="flex items-center justify-between px-4 py-3.5 rounded-xl text-lg font-normal text-[var(--color-ink)] hover:bg-[var(--color-paper-2)] transition-colors"
                     >
                       {link.label}
-                      <span className="mono text-[11px] text-[var(--color-muted)]">0{i + 1}</span>
+                      <span className="mono text-xs text-[var(--color-muted)]">0{i + 1}</span>
                     </a>
                   </motion.li>
                 ))}

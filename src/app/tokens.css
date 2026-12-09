@@ -16,7 +16,7 @@
   --point-lo: oklch(42% 0.04 245); --point-mid: oklch(70% 0.04 232); --point-hi: oklch(96% 0.02 215);
   --color-slot: oklch(21% 0.016 235);
   --font-display: var(--font-geologica), ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-geologica), ui-sans-serif, system-ui, sans-serif; --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
+  --radius-card: 24px; --radius-pill: 999px; --rule-hair: 1px; --tick: 10px;
   --shadow-card: none;
   --mask-solid: #000000;
   --shadow-c: rgba(0, 0, 0, 0.72);
@@ -33,6 +33,8 @@
   --spot-color: color-mix(in oklab, var(--color-accent) 9%, transparent);
   --aurora-o: 0.55;
   --media-shade: rgba(0, 0, 0, 0.25);
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --elev-5: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 40px 100px -24px rgba(0, 0, 0, 0.75);
   --cover-tint: none;
   --frame-bg: oklch(19% 0.014 235); --frame-bar: oklch(22% 0.015 235); --frame-border: oklch(30% 0.015 235); --frame-url: oklch(16% 0.012 235); --frame-dot: oklch(36% 0.012 235);
   --aurora-1: rgba(120, 180, 40, 0.16); --aurora-2: rgba(30, 110, 140, 0.2); --aurora-3: rgba(70, 60, 160, 0.2); --aurora-4: rgba(20, 120, 90, 0.14); --aurora-5: rgba(150, 190, 60, 0.1);
@@ -49,12 +51,12 @@
    contrast on white, so the accent darkens while keeping the same hue family. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-paper: oklch(98.6% 0.006 95); --color-paper-2: oklch(96.4% 0.008 95); --color-paper-3: oklch(93.2% 0.011 95);
+  --color-paper: oklch(98.6% 0.004 250); --color-paper-2: oklch(96.6% 0.006 250); --color-paper-3: oklch(93.4% 0.008 250);
   --color-ink: oklch(21% 0.02 240); --color-ink-2: oklch(35% 0.022 240); --color-muted: oklch(49% 0.02 240);
-  --color-rule: oklch(89.5% 0.01 95); --color-rule-2: oklch(83% 0.012 95);
+  --color-rule: oklch(90% 0.008 250); --color-rule-2: oklch(84% 0.01 250);
   --color-accent: oklch(52% 0.16 136); --color-accent-hi: oklch(47% 0.16 136); --color-accent-ink: oklch(99% 0.01 120); --color-focus: oklch(52% 0.16 136);
   --color-error: oklch(53% 0.2 27); --color-success: oklch(52% 0.14 150);
-  --color-slot: oklch(93.2% 0.011 95);
+  --color-slot: oklch(93.4% 0.008 250);
   --shadow-c: rgba(30, 40, 30, 0.16);
   --sheen-hi: oklch(78% 0.17 128);
   --backdrop: oklch(94% 0.01 240 / 0.42);
@@ -69,9 +71,10 @@
   --spot-color: rgba(255, 255, 255, 0.7);
   --aurora-o: 1;
   --media-shade: rgba(255, 255, 255, 0);
+  --elev-1: 0 1px 2px rgba(20, 30, 50, 0.1), 0 1px 1px rgba(20, 30, 50, 0.06);
+  --elev-5: 0 0 0 1px rgba(20, 30, 50, 0.06), 0 8px 16px -8px rgba(20, 30, 50, 0.12), 0 40px 90px -24px rgba(20, 30, 50, 0.32);
   --frame-bg: rgba(255, 255, 255, 0.9); --frame-bar: rgba(246, 246, 243, 0.92); --frame-border: rgba(20, 30, 50, 0.09); --frame-url: rgba(20, 30, 50, 0.05); --frame-dot: rgba(20, 30, 50, 0.16);
   --cover-tint: linear-gradient(135deg, rgba(196, 238, 160, 0.75) 0%, rgba(176, 216, 255, 0.7) 52%, rgba(230, 212, 255, 0.7) 100%);
   --aurora-1: rgba(178, 236, 120, 0.55); --aurora-2: rgba(125, 196, 255, 0.55); --aurora-3: rgba(255, 196, 150, 0.5); --aurora-4: rgba(200, 175, 255, 0.45); --aurora-5: rgba(120, 230, 200, 0.42);
   --cursor-light: rgba(255, 252, 235, 0.75);
-  --radius-card: 22px;
 }

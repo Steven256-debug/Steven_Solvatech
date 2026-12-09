@@ -18,20 +18,20 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-[var(--section-gap)] border-t border-[var(--color-rule)] scroll-mt-20">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-[var(--section-gap)] scroll-mt-20">
       <div className="container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <Reveal className="lg:col-span-6">
           <h2 id="contact-title" className="text-[clamp(2.75rem,6vw,5rem)] font-light tracking-[-0.04em] leading-[1] text-[var(--color-ink)] max-w-none">
             Get in touch
           </h2>
-          <p className="mt-6 text-lg sm:text-xl text-[var(--color-ink-2)] font-light leading-relaxed max-w-[38ch]">
+          <p className="mt-6 text-lg sm:text-xl text-[var(--color-ink-2)] leading-relaxed max-w-[38ch]">
             I&apos;m open to full-time roles in full-stack, ML and cloud security engineering, remote or in Accra. Email is the
             fastest way to reach me.
           </p>
         </Reveal>
 
         <Reveal index={1} className="lg:col-span-5 lg:col-start-8">
-          <div className="glass-strong rounded-[28px] p-6 sm:p-8">
+          <div className="glass-strong rounded-3xl p-6 sm:p-8">
             <p className="eyebrow mb-3">Email</p>
             <button
               type="button"
@@ -39,7 +39,7 @@ export default function Contact() {
               className="group flex w-full items-center justify-between gap-4 text-left cursor-pointer"
               aria-label={`Copy email address ${site.email}`}
             >
-              <span className="min-w-0 text-lg sm:text-xl font-light tracking-tight text-[var(--color-ink)] [overflow-wrap:anywhere]">{site.email}</span>
+              <span className="min-w-0 text-lg sm:text-xl font-normal tracking-tight text-[var(--color-ink)] [overflow-wrap:anywhere]">{site.email}</span>
               <span className="grid place-items-center shrink-0 w-10 h-10 rounded-full glass text-[var(--color-muted)] group-hover:text-[var(--color-ink)] transition-colors">
                 {emailCopied ? <Check className="w-4 h-4 text-[var(--color-success)]" aria-hidden="true" /> : <Copy className="w-4 h-4" aria-hidden="true" />}
               </span>

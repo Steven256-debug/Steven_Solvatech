@@ -14,7 +14,7 @@ export default function SiteFooter() {
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
           <div className="md:col-span-6">
-            <p className="text-lg font-light text-[var(--color-ink)] mb-2">{site.name}</p>
+            <p className="text-lg font-medium text-[var(--color-ink)] mb-2">{site.name}</p>
             <p className="text-sm text-[var(--color-muted)] max-w-sm leading-relaxed">
               Full-stack, cloud and AI engineering from Accra, Ghana. Built with Next.js, TypeScript, and care.
             </p>

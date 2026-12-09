@@ -48,6 +48,11 @@ export interface Project {
    */
   image?: string;
   imageAlt?: string;
+  /**
+   * Cards show a readable crop instead of the whole screen shrunk down: `zoom` enlarges the
+   * screenshot toward `origin` (CSS transform-origin). The case study shows it in full.
+   */
+  crop?: { zoom: number; origin: string };
   metric?: { value: string; label: string };
   award?: string;
   insights?: TechnicalInsight;
@@ -68,6 +73,7 @@ export const featuredProjects: Project[] = [
     liveUrl: "https://agentic-rag-drab.vercel.app/",
     image: "/projects/complygh-chat.jpg",
     imageAlt: "ComplyGH chat interface with suggested Bank of Ghana regulatory questions",
+    crop: { zoom: 1.4, origin: "80% 45%" },
     insights: {
       architecture:
         "Multi-stage vector retrieval pipeline with LangChain orchestrating recursive document chunking across supervisory directives.",
@@ -89,6 +95,7 @@ export const featuredProjects: Project[] = [
     liveUrl: "https://d2fui87kr2y14y.cloudfront.net/",
     image: "/projects/omniguard-dashboard.jpg",
     imageAlt: "OmniGuard regional analytics dashboard with 24-hour transaction stream and anomaly detection",
+    crop: { zoom: 1.12, origin: "50% 0%" },
     metric: { value: "93.5%", label: "of alert triage automated" },
     insights: {
       architecture:
@@ -144,6 +151,7 @@ export const featuredProjects: Project[] = [
     liveUrl: "https://www.messiahmontessorigh.com/",
     image: "/projects/messiah-montessori-home.jpg",
     imageAlt: "Messiah Montessori School website homepage",
+    crop: { zoom: 1.25, origin: "50% 55%" },
   },
 ];
 

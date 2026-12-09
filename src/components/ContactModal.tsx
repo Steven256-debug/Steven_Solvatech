@@ -25,7 +25,7 @@ interface ContactModalProps {
 type Status = "idle" | "sending" | "sent";
 
 const inputBase =
-  "w-full pl-10 pr-3 py-3 rounded-[10px] bg-[var(--color-paper)] border text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25 transition-[border-color,box-shadow] duration-200";
+  "w-full pl-10 pr-3 py-3 rounded-xl bg-[var(--color-paper)] border text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/25 transition-[border-color,box-shadow] duration-200";
 
 export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const [name, setName] = useState("");
@@ -188,7 +188,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 340, damping: 32, mass: 0.8 }}
-            className="relative w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin] glass-strong rounded-t-[24px] sm:rounded-[24px]"
+            className="relative w-full sm:max-w-xl max-h-[92dvh] overflow-y-auto overscroll-contain [scrollbar-width:thin] glass-strong elev-5 rounded-t-3xl sm:rounded-3xl"
           >
             {/* Progress hairline while sending */}
             <AnimatePresence>
@@ -218,7 +218,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   </span>
                   Direct to inbox
                 </div>
-                <h2 id={`${uid}-title`} className="text-2xl sm:text-3xl font-light tracking-tight text-[var(--color-ink)]">
+                <h2 id={`${uid}-title`} className="text-2xl sm:text-3xl font-normal tracking-tight text-[var(--color-ink)]">
                   Let&apos;s build something.
                 </h2>
                 <p id={`${uid}-desc`} className="text-sm text-[var(--color-muted)] mt-1.5">
@@ -273,7 +273,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                         </svg>
                       </div>
                     </div>
-                    <h3 className="text-2xl font-light text-[var(--color-ink)] mb-2">Message sent</h3>
+                    <h3 className="text-2xl font-normal text-[var(--color-ink)] mb-2">Message sent</h3>
                     <p className="text-sm text-[var(--color-muted)] max-w-sm mx-auto mb-7 leading-relaxed">
                       {pendingActivation
                         ? "Your message is queued. The inbox relay is finishing a one-time activation, so delivery may take a little longer."
@@ -310,7 +310,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                             animate={reduce ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, x: [0, -6, 6, -3, 3, 0] }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.36 }}
-                            className="p-3.5 rounded-[10px] bg-[var(--color-error)]/10 border border-[var(--color-error)]/35 flex items-start gap-2.5 text-sm text-[var(--color-ink)]"
+                            className="p-3.5 rounded-xl bg-[var(--color-error)]/10 border border-[var(--color-error)]/35 flex items-start gap-2.5 text-sm text-[var(--color-ink)]"
                           >
                             <AlertCircle className="w-4 h-4 text-[var(--color-error)] shrink-0 mt-0.5" aria-hidden="true" />
                             <p>{formError}</p>
@@ -321,14 +321,14 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
                     <fieldset>
                       <legend className="block text-xs text-[var(--color-ink-2)] font-medium mb-2">What&apos;s this about?</legend>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-[12px] bg-[var(--color-paper)] border border-[var(--color-rule)]">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-[var(--color-paper)] border border-[var(--color-rule)]">
                         {CONTACT_TOPICS.map((t) => {
                           const active = topic === t.id;
                           return (
                             <label
                               key={t.id}
                               className={cn(
-                                "relative py-2.5 px-2 rounded-[8px] text-xs font-medium text-center cursor-pointer transition-colors whitespace-nowrap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--color-focus)]",
+                                "relative py-2.5 px-2 rounded-lg text-xs font-medium text-center cursor-pointer transition-colors whitespace-nowrap has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--color-focus)]",
                                 active ? "text-[var(--color-accent-ink)]" : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
                               )}
                             >
@@ -344,7 +344,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
                                 <motion.span
                                   layoutId={`${uid}-topic-pill`}
                                   transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                                  className="absolute inset-0 rounded-[8px] bg-[var(--color-accent)]"
+                                  className="absolute inset-0 rounded-lg bg-[var(--color-accent)]"
                                   aria-hidden="true"
                                 />
                               )}
@@ -525,7 +525,7 @@ function Field({
           )}
           {hint && <span className="text-[var(--color-muted)] font-normal ml-1.5">({hint})</span>}
         </label>
-        {counter && <span className="text-[11px] text-[var(--color-muted)] mono">{counter}</span>}
+        {counter && <span className="text-xs text-[var(--color-muted)] mono">{counter}</span>}
       </div>
       <div className="relative group">
         <span

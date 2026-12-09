@@ -18,7 +18,7 @@ export function BrowserFrame({ url, className, children }: { url?: string; class
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[14px] border border-[var(--frame-border)] bg-[var(--frame-bg)] shadow-[0_1px_2px_var(--shadow-c)]",
+        "overflow-hidden rounded-xl border border-[var(--frame-border)] bg-[var(--frame-bg)] shadow-[0_1px_2px_var(--shadow-c)]",
         className
       )}
     >
@@ -29,7 +29,7 @@ export function BrowserFrame({ url, className, children }: { url?: string; class
           <span className="w-2.5 h-2.5 rounded-full bg-[var(--frame-dot)] transition-colors duration-300 delay-[80ms] group-hover:bg-[#28c840]" />
         </span>
         {domain && (
-          <span className="mx-auto min-w-0 max-w-[65%] truncate rounded-md px-3 py-[3px] text-[10.5px] mono text-[var(--color-muted)] bg-[var(--frame-url)]">
+          <span className="mx-auto min-w-0 max-w-[65%] truncate rounded-md px-3 py-1 text-xs mono text-[var(--color-muted)] bg-[var(--frame-url)]">
             {domain}
           </span>
         )}

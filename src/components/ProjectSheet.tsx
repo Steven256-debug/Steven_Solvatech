@@ -20,8 +20,7 @@ const INSIGHT_LABELS: { key: "architecture" | "security" | "impact"; label: stri
 export const mediaLayoutId = (slug: string) => `project-media-${slug}`;
 
 /** `sizes` used by the cards. The sheet reuses it so the cached rendition shows instantly. */
-export const cardImageSizes = (featured: boolean) =>
-  featured ? "(min-width: 1024px) 760px, 100vw" : "(min-width: 768px) 600px, 100vw";
+export const cardImageSizes = (featured: boolean) => (featured ? "(min-width: 1024px) 1040px, 130vw" : "(min-width: 768px) 820px, 130vw");
 
 export default function ProjectSheet({
   slug,
@@ -91,7 +90,7 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
         animate={{ opacity: 1, y: 0 }}
         exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30 }}
         transition={{ duration: 0.45, ease: EASE_OUT }}
-        className="relative w-full max-w-5xl max-h-[94dvh] sm:max-h-[90dvh] rounded-t-[28px] sm:rounded-[28px] glass-strong overflow-hidden flex flex-col"
+        className="relative w-full max-w-5xl max-h-[94dvh] sm:max-h-[90dvh] rounded-t-3xl sm:rounded-3xl glass-strong elev-5 overflow-hidden flex flex-col"
       >
         <button
           ref={closeRef}
@@ -109,7 +108,14 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
               <BrowserFrame url={p.liveUrl}>
                 <div className="relative aspect-[227/100] bg-[var(--color-paper-3)]">
                   {p.image && (
-                    <>
+                    <motion.div
+                      key={p.slug}
+                      className="absolute inset-0"
+                      style={{ transformOrigin: p.crop?.origin ?? "50% 0%" }}
+                      initial={reduce ? false : { scale: p.crop?.zoom ?? 1 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT }}
+                    >
                       {/* Instant: same rendition the card already loaded. */}
                       <Image
                         src={p.image}
@@ -129,7 +135,7 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
                         className="object-cover object-top opacity-0 transition-opacity duration-500"
                         onLoad={(e) => (e.currentTarget.style.opacity = "1")}
                       />
-                    </>
+                    </motion.div>
                   )}
                 </div>
               </BrowserFrame>
@@ -155,7 +161,7 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
                   <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-[var(--color-rule)] pt-8">
                     {INSIGHT_LABELS.map(({ key, label }) => (
                       <div key={key}>
-                        <dt className="eyebrow !text-[var(--color-accent)] mb-2">{label}</dt>
+                        <dt className="eyebrow mb-2">{label}</dt>
                         <dd className="text-sm text-[var(--color-ink-2)] leading-relaxed">{p.insights![key]}</dd>
                       </div>
                     ))}
@@ -202,9 +208,12 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
               onClick={() => onNavigate(prev.slug)}
               className="group/nav flex items-center gap-3 p-5 sm:p-6 text-left hover:bg-[var(--color-paper-3)]/50 transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4 shrink-0 text-[var(--color-muted)] transition-transform group-hover/nav:-translate-x-1" aria-hidden="true" />
+              <ArrowLeft
+                className="w-4 h-4 shrink-0 text-[var(--color-muted)] transition-transform group-hover/nav:-translate-x-1"
+                aria-hidden="true"
+              />
               <span className="min-w-0">
-                <span className="eyebrow block !text-[10px]">Previous</span>
+                <span className="eyebrow block !text-xs">Previous</span>
                 <span className="block truncate text-sm text-[var(--color-ink)]">{prev.name}</span>
               </span>
             </button>
@@ -214,10 +223,13 @@ function Sheet({ project: p, onClose, onNavigate }: { project: Project; onClose:
               className="group/nav flex items-center justify-end gap-3 p-5 sm:p-6 text-right border-l border-[var(--color-rule)] hover:bg-[var(--color-paper-3)]/50 transition-colors cursor-pointer"
             >
               <span className="min-w-0">
-                <span className="eyebrow block !text-[10px]">Next</span>
+                <span className="eyebrow block !text-xs">Next</span>
                 <span className="block truncate text-sm text-[var(--color-ink)]">{next.name}</span>
               </span>
-              <ArrowRight className="w-4 h-4 shrink-0 text-[var(--color-muted)] transition-transform group-hover/nav:translate-x-1" aria-hidden="true" />
+              <ArrowRight
+                className="w-4 h-4 shrink-0 text-[var(--color-muted)] transition-transform group-hover/nav:translate-x-1"
+                aria-hidden="true"
+              />
             </button>
           </nav>
         </div>

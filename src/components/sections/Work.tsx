@@ -61,13 +61,11 @@ function Screenshot({ project: p, sizes }: { project: Project; sizes: string }) 
     <BrowserFrame url={p.liveUrl}>
       <div className="relative aspect-[227/100] overflow-hidden bg-[var(--color-paper-3)]">
         {p.image && (
-          <Image
-            src={p.image}
-            alt={p.imageAlt ?? `${p.name} interface`}
-            fill
-            sizes={sizes}
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-          />
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+            <div className="absolute inset-0" style={{ transform: `scale(${p.crop?.zoom ?? 1})`, transformOrigin: p.crop?.origin ?? "50% 0%" }}>
+              <Image src={p.image} alt={p.imageAlt ?? `${p.name} interface`} fill sizes={sizes} className="object-cover object-top" />
+            </div>
+          </div>
         )}
       </div>
     </BrowserFrame>
@@ -90,7 +88,7 @@ function ProjectCard({
   return (
     <article
       className={cn(
-        "group relative h-full glass rounded-[26px] p-3 transition-transform duration-500 ease-out hover:-translate-y-1",
+        "group relative h-full glass rounded-3xl p-3 transition-transform duration-500 ease-out hover:-translate-y-1",
         featured && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-4"
       )}
     >
@@ -98,12 +96,12 @@ function ProjectCard({
       <button
         type="button"
         onClick={() => onOpen(p.slug)}
-        className={cn("relative block w-full text-left cursor-zoom-in rounded-[16px] focus-visible:outline-offset-4", featured && "lg:col-span-7")}
+        className={cn("relative block w-full text-left cursor-zoom-in rounded-2xl focus-visible:outline-offset-4", featured && "lg:col-span-7")}
         aria-label={`Open ${p.name} case study`}
       >
         {/* Invisible twin reserves the exact height while the frame is away in the sheet. */}
         <div className={cn(!active && "invisible")} aria-hidden="true">
-          {active && <div className="rounded-[14px] border border-dashed border-[var(--color-rule-2)] visible h-full absolute inset-0" />}
+          {active && <div className="rounded-xl border border-dashed border-[var(--color-rule-2)] visible h-full absolute inset-0" />}
           <div className="invisible">
             <Screenshot project={p} sizes={sizes} />
           </div>
@@ -127,8 +125,8 @@ function ProjectCard({
           <span aria-hidden="true">·</span>
           <span>{p.kind}</span>
         </p>
-        <h3 className={cn("font-light tracking-tight text-[var(--color-ink)] max-w-none", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>{p.name}</h3>
-        <p className={cn("mt-3 text-[var(--color-ink-2)] leading-relaxed", featured ? "text-base sm:text-lg" : "text-[15px]")}>{p.summary}</p>
+        <h3 className={cn("tracking-tight text-[var(--color-ink)] max-w-none", featured ? "text-3xl sm:text-4xl font-light" : "text-2xl font-medium")}>{p.name}</h3>
+        <p className={cn("mt-3 text-[var(--color-ink-2)] leading-relaxed", featured ? "text-base sm:text-lg" : "text-base")}>{p.summary}</p>
 
         {p.metric && (
           <p className="mt-5 flex items-baseline gap-2.5">
@@ -167,7 +165,7 @@ function OtherWork() {
   return (
     <div className="mt-24">
       <Reveal>
-        <h3 className="text-xl font-light text-[var(--color-ink)] max-w-none">Research and earlier builds</h3>
+        <h3 className="text-xl font-medium text-[var(--color-ink)] max-w-none">Research and earlier builds</h3>
         <p className="mt-2 text-sm text-[var(--color-muted)]">Models, an API and a hackathon win. Source on GitHub.</p>
       </Reveal>
       <ul className="mt-8 border-t border-[var(--color-rule)]">
@@ -180,16 +178,16 @@ function OtherWork() {
               className="group grid grid-cols-1 sm:grid-cols-12 gap-x-6 gap-y-1.5 py-5 sm:py-6 items-baseline"
             >
               <span className="sm:col-span-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="text-lg font-light text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">{p.name}</span>
+                <span className="text-lg font-medium text-[var(--color-ink)] group-hover:text-[var(--color-accent)] transition-colors">{p.name}</span>
                 {p.award && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--color-accent)]">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-accent)]">
                     <Award className="w-3.5 h-3.5" aria-hidden="true" />
                     {p.award}
                   </span>
                 )}
               </span>
               <span className="sm:col-span-5 text-sm text-[var(--color-muted)] leading-relaxed">{p.summary}</span>
-              <span className="sm:col-span-2 mono text-[11px] text-[var(--color-muted)]">{p.kind}</span>
+              <span className="sm:col-span-2 mono text-xs text-[var(--color-muted)]">{p.kind}</span>
               <span className="hidden sm:flex sm:col-span-1 justify-end">
                 <ArrowUpRight
                   className="w-4 h-4 text-[var(--color-muted)] transition-all duration-300 group-hover:text-[var(--color-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

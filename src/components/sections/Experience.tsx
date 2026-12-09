@@ -16,7 +16,7 @@ export default function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="relative py-[var(--section-gap-s)] border-t border-[var(--color-rule)] scroll-mt-20"
+      className="relative py-[var(--section-gap-s)] scroll-mt-20"
     >
       <div className="container">
         <SectionHeading
@@ -37,7 +37,7 @@ export default function Experience() {
           {experience.map((e, i) => (
             <Reveal as="li" key={e.role} index={i} className="relative grid grid-cols-1 md:grid-cols-4 gap-x-10 pb-12 last:pb-0">
               <div className="pl-8 md:pl-0 md:pr-10 md:text-right mb-2 md:mb-0 pt-0.5">
-                <p className="mono text-xs text-[var(--color-accent)]">{e.period}</p>
+                <p className="mono text-xs text-[var(--color-ink-2)]">{e.period}</p>
                 <p className="text-xs text-[var(--color-muted)] mt-1">{e.organization}</p>
               </div>
 
@@ -49,8 +49,8 @@ export default function Experience() {
               </span>
 
               <div className="pl-8 md:col-span-3 md:pl-10 group">
-                <h3 className="text-xl sm:text-2xl font-light text-[var(--color-ink)] mb-2.5 max-w-none">{e.role}</h3>
-                <p className="text-sm sm:text-[15px] text-[var(--color-ink-2)] leading-relaxed max-w-2xl mb-4">{e.detail}</p>
+                <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-[var(--color-ink)] mb-2.5 max-w-none">{e.role}</h3>
+                <p className="text-sm sm:text-base text-[var(--color-ink-2)] leading-relaxed max-w-2xl mb-4">{e.detail}</p>
                 <ul className="flex flex-wrap gap-1.5" aria-label="Focus areas">
                   {e.tags.map((t) => (
                     <li key={t} className="chip">
