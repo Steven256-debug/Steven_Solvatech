@@ -53,7 +53,7 @@ export default function Hero() {
 
       <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6 xl:col-span-7 @container">
             <p className="rise inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs text-[var(--color-ink-2)] mb-8">
               <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-success)] opacity-70 motion-safe:animate-ping" />
@@ -64,9 +64,11 @@ export default function Hero() {
 
             <h1
               id="hero-title"
-              className="text-[clamp(2.75rem,7vw,5.75rem)] font-light tracking-[-0.045em] leading-[0.98] text-[var(--color-ink)] mb-7 max-w-none"
+              className="text-[clamp(2.75rem,13cqi,5.75rem)] font-light tracking-[-0.045em] leading-[0.98] text-[var(--color-ink)] mb-7 max-w-none"
             >
-              <SplitWords text={site.name} delay={0.1} />
+              {/* "Asante-Poku Jnr" is joined with a no-break space, and the size follows this column's width
+                  (13cqi), so the surname line always fits and "Jnr" never wraps on its own. */}
+              <SplitWords text={site.name.replace(/ (\S+)$/, " $1")} delay={0.1} />
             </h1>
 
             <p
@@ -111,7 +113,7 @@ export default function Hero() {
             </dl>
           </div>
 
-          <div style={{ "--d": "0.35s" } as React.CSSProperties} className="rise lg:col-span-5 lg:pl-6">
+          <div style={{ "--d": "0.35s" } as React.CSSProperties} className="rise lg:col-span-6 xl:col-span-5 lg:pl-6">
             <ProfileCard />
           </div>
         </div>
